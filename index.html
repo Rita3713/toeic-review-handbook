@@ -11,8 +11,9 @@
 /* =========================================================
    設計規範
    - 中性色：白、淺灰、深灰；重點色：低彩度藍灰 --accent；延伸學習：低彩度紫灰 --ext
-   - 圓角：區塊 8px／輸入框 6px／按鈕 5px／小標籤 4px
-   - 字級：單字 18–20 > 文法標題 16 > 例句 15.5 > 內文 15 > 說明 14 > 標籤 12
+   - 圓角：卡片與區塊 10px／輸入框 8px／按鈕 6px／小標籤 4px
+   - 字級：單字 19–20 > 文法標題 16 > 例句 15.5 > 中文解釋 15 > 說明 14 > 音標 13 > 標籤 11.5–12
+   - 文字顏色三層：--text 主要（單字、標題）> --text-2 次要（中文、內文）> --text-3 輔助（音標、說明、次要操作）
    ========================================================= */
 :root{
   --bg:#F4F5F7; --surface:#FFFFFF; --subtle:#F1F3F5; --track:#E9ECEF; --soft:#F8F9FA;
@@ -21,17 +22,18 @@
   --accent:#36617A; --accent-2:#284C60; --accent-weak:#EEF3F6; --accent-line:#BFD1DC;
   --ext:#64578A; --ext-bg:#F2F0F7; --ext-line:#C9C1DE;
   --mark:#FBEFC4; --star:#B9832A;
-  --pos-v-bg:#F6EDEA; --pos-v:#8A4E3E;
-  --pos-n-bg:#EAF0F5; --pos-n:#3E5C79;
-  --pos-adj-bg:#EBF2E8; --pos-adj:#4B6A41;
-  --pos-adv-bg:#F5F0E3; --pos-adv:#77622F;
+  /* 詞性標籤：低彩度淡色，只作辨識用 */
+  --pos-v-bg:#F7F1EF; --pos-v:#8C6256;
+  --pos-n-bg:#EEF2F6; --pos-n:#556A7E;
+  --pos-adj-bg:#EFF3EE; --pos-adj:#5C7154;
+  --pos-adv-bg:#F6F3EB; --pos-adv:#7C6C48;
   --weak-bg:#F9ECE9; --weak:#A0483D;
   --ok-bg:#E8F1EB; --ok:#3D6A4A;
   --note-bg:#FAF7EF; --note-line:#D4B56F;
-  --r-lg:8px; --r-md:6px; --r-sm:5px; --r-xs:4px;
+  --r-lg:10px; --r-md:8px; --r-sm:6px; --r-xs:4px;
   --pad:clamp(16px,3vw,40px);
   --prose:68ch;
-  --gap:12px;
+  --gap:16px;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:120px}
@@ -41,7 +43,7 @@ body{margin:0;background:var(--bg);color:var(--text);
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
-.container{max-width:1480px;margin:0 auto;padding:0 var(--pad)}
+.container{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
 
 /* ---------- 頁首 ---------- */
 .masthead{padding:24px 0 16px}
@@ -84,11 +86,20 @@ button.kpi:hover span{color:var(--text-2)}
 .search.has kbd{display:none}
 
 /* ---------- 工具列：主要篩選 ＋ 次要操作 ---------- */
-main{padding:18px 0 72px}
+/* main 同時有 .container，用較高權重才不會被 .container 的 padding 蓋掉 */
+main.container{padding-top:28px;padding-bottom:72px}
 .panel{display:none}
 .panel.on{display:block}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
-.tb-main,.tb-sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;min-width:0;max-width:100%}
+.toolbar{display:flex;flex-direction:column;margin-bottom:20px}
+/* 第一層：篩選條件（詞性、熟悉度、我的標記） */
+.tb-main{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;min-width:0;max-width:100%}
+/* 第二層：結果數量＋排序與顯示設定，以分隔線區隔、字級與顏色降一階 */
+.tb-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0;max-width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2)}
+.tb-sub .hint{margin-right:auto;color:var(--text-2);font-weight:500}
+.tb-sub .select select,.tb-sub .switch,.tb-sub .link-btn{font-size:13px;color:var(--text-3)}
+.tb-sub .select select:hover,.tb-sub .switch:hover,.tb-sub .link-btn:hover{color:var(--text)}
+.tb-sub .switch[aria-pressed="true"]{color:var(--text-2)}
+.tb-sub .sep{height:14px;margin:0 2px}
 .field{display:flex;align-items:center;gap:8px;min-width:0}
 .lbl{font-size:12.5px;color:var(--text-3);white-space:nowrap}
 .seg{display:inline-flex;min-width:0;gap:2px;padding:2px;border-radius:var(--r-md);background:var(--track);max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -127,25 +138,37 @@ main{padding:18px 0 72px}
 
 /* ---------- 卡片格線 ---------- */
 .list{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--gap)}
-.card{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px 16px 15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--line-2)}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:18px 20px 19px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--line-2);box-shadow:0 1px 3px rgba(16,24,40,.05)}
 .card.is-open{border-color:var(--accent-line);box-shadow:inset 0 -2px 0 var(--accent)}
 .c-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
-.word{font-size:18px;font-weight:600;letter-spacing:-.005em;color:var(--text);line-height:1.35}
-.pos{font-size:12px;font-weight:500;line-height:20px;padding:0 6px;border-radius:var(--r-xs);font-style:italic}
+.word{font-size:19px;font-weight:600;letter-spacing:-.005em;color:var(--text);line-height:1.35}
+.pos{font-size:11.5px;font-weight:500;line-height:19px;padding:0 6px;border-radius:var(--r-xs);font-style:italic}
 .pos.v{background:var(--pos-v-bg);color:var(--pos-v)}
 .pos.n{background:var(--pos-n-bg);color:var(--pos-n)}
 .pos.adj{background:var(--pos-adj-bg);color:var(--pos-adj)}
 .pos.adv{background:var(--pos-adv-bg);color:var(--pos-adv)}
-.status{font-size:12px;font-weight:500;line-height:20px;padding:0 7px;border-radius:var(--r-xs)}
+/* 熟悉度：小圓點＋文字，不用底色，保留辨識但不搶單字 */
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
 .c-right{margin-left:auto;display:flex;align-items:center;gap:6px}
-.status.weak{background:var(--weak-bg);color:var(--weak)}
-.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.weak{color:var(--weak)}
+.status.ok{color:var(--ok)}
 .star{color:var(--star);font-size:14px;line-height:1}
-.card .zh{color:var(--text-2);font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.snip{margin-top:4px;font-size:13px;line-height:1.5;color:var(--text-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .zh{margin-top:2px;color:var(--text-2);font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.snip{margin-top:2px;font-size:13px;line-height:1.5;color:var(--text-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .snip em{font-style:normal;font-weight:500;color:var(--text-2);margin-right:6px}
-.g-card{gap:6px;padding:16px 18px}
+/* KK 音標：指定含音標符號的字型，避免 ˋ ɝ ṇ 等字元缺字；顏色降一階，不搶單字本身 */
+.kk{font-family:"Segoe UI","Lucida Grande","Lucida Sans Unicode","Noto Sans","DejaVu Sans","Inter",sans-serif;font-weight:400;font-style:normal;color:var(--text-3);letter-spacing:.01em;white-space:nowrap}
+.card .kk{font-size:13px;line-height:1.3;margin-top:-4px}
+.p-head .kk{display:block;margin-top:3px;font-size:14.5px}
+.p-bar .kk{margin-left:8px;font-size:13px}
+.qtext .kk{margin:0 2px;font-size:.92em}
+.fb .kk{margin:0 2px}
+.wl li{flex-wrap:wrap;row-gap:0}
+.wl .kk{font-size:12.5px}
+.wl .kk + .d{flex-basis:100%;font-size:13.5px}
+.g-card{gap:8px;padding:18px 20px}
 .g-title{font-size:16px;font-weight:600;line-height:1.45;color:var(--text)}
 .cat{font-size:12px;color:var(--text-3)}
 .g-card .g-sum{margin:0;color:var(--text-2);font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -368,6 +391,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
   .reader{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
+  :root{--gap:12px}
   html{scroll-padding-top:150px}
   .masthead{padding:16px 0 12px}
   .masthead .container{align-items:flex-start}
@@ -381,16 +405,16 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
   .tab{padding:0 10px}
   .search{order:1;flex:none;width:100%;margin:10px 0 0}
   .search kbd{display:none}
-  main{padding-top:14px}
+  main.container{padding-top:18px}
   .toolbar{gap:10px}
   .tb-main{width:100%;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}
   .field{justify-content:space-between}
   .field .lbl{width:3.2em}
   .field .seg{flex:1}
-  .tb-sub{width:100%;gap:4px 8px}
+  .tb-sub{width:100%;gap:4px 8px;margin-top:12px;padding-top:10px}
   .tb-sub .sep{display:none}
   .tb-sub .hint{margin-right:auto}
-  .card{padding:13px 14px}
+  .card{padding:16px 16px 17px}
   .v-body,.g-body{padding:14px 14px 18px}
   .v-body{grid-template-columns:minmax(0,1fr);gap:20px}
   .v-ex{padding:12px 14px}
@@ -956,6 +980,7 @@ const UPDATES = [
 /* =====================================================================
    延伸學習（不是每日學習紀錄的內容；畫面上一律標示「延伸學習」）
    - EXT_VOCAB：以單字為 key，補充搭配詞、同義／反義、字族、商務例句、用法差異（欄位可省略）
+     kk：KK 音標（不含中括號，重音用 ˋ、次重音用 ˏ），每個 VOCAB 單字都要有
    - EXT_GRAMMAR：以文法單元 id 為 key，補充使用情境、多益考法、常見錯誤、延伸例句與解析
    - READINGS：多益情境閱讀（<b>已學單字</b>、<i>延伸單字</i>、<em>文法重點</em>）
    - QUIZ：測驗題庫（單字中↔英由程式自動從 VOCAB 出題，不需寫在這裡）
@@ -965,6 +990,7 @@ const UPDATES = [
 
 const EXT_VOCAB = {
   "expedite": {
+    kk: "ˋɛkspɪˏdaɪt",
     collocations: ["expedite the process / approval / delivery", "expedite an order / a shipment", "expedited shipping / delivery（加急運送）"],
     synonyms: ["accelerate", "speed up", "fast-track"],
     antonyms: ["delay", "hold up"],
@@ -976,6 +1002,7 @@ const EXT_VOCAB = {
     ]
   },
   "contingent": {
+    kk: "kənˋtɪndʒənt",
     collocations: ["be contingent on / upon + 名詞", "a contingent offer（附條件的錄取或報價）", "a contingent of + 人（一批…）", "contingency plan / fund（應變計畫／預備金）"],
     synonyms: ["dependent on", "conditional on", "subject to"],
     family: [["contingent", "adj. / n.", "視…而定的；一批人"], ["contingency", "n.", "意外事件、應急"]],
@@ -987,6 +1014,7 @@ const EXT_VOCAB = {
     ]
   },
   "discrepancy": {
+    kk: "dɪˋskrɛpənsɪ",
     collocations: ["a discrepancy between A and B", "a discrepancy in + 名詞（a discrepancy in the figures）", "notice / identify / resolve a discrepancy", "a minor / significant discrepancy"],
     synonyms: ["inconsistency", "mismatch", "difference"],
     antonyms: ["consistency", "agreement"],
@@ -997,6 +1025,7 @@ const EXT_VOCAB = {
     ]
   },
   "tentatively": {
+    kk: "ˋtɛntətɪvlɪ",
     collocations: ["tentatively scheduled / set / planned for + 時間", "a tentative agreement / schedule / date"],
     synonyms: ["provisionally", "preliminarily"],
     antonyms: ["definitively", "conclusively"],
@@ -1008,6 +1037,7 @@ const EXT_VOCAB = {
     ]
   },
   "adhere": {
+    kk: "ədˋhɪr",
     collocations: ["adhere to the guidelines / regulations / deadline / budget", "strict adherence to + 名詞"],
     synonyms: ["comply with", "abide by", "conform to", "follow"],
     antonyms: ["violate", "breach", "disregard"],
@@ -1019,6 +1049,7 @@ const EXT_VOCAB = {
     ]
   },
   "reimbursement": {
+    kk: "ˏriɪmˋbɝsmənt",
     collocations: ["submit a reimbursement request / claim", "reimbursement for + 費用（reimbursement for travel expenses）", "be reimbursed for + 費用", "be eligible for reimbursement"],
     synonyms: ["repayment", "compensation"],
     family: [["reimburse", "v.", "報銷、償還"], ["reimbursement", "n.", "報銷（的款項）"], ["reimbursable", "adj.", "可報銷的"]],
@@ -1029,6 +1060,7 @@ const EXT_VOCAB = {
     ]
   },
   "pertinent": {
+    kk: "ˋpɝtṇənt",
     collocations: ["pertinent to + 名詞", "pertinent information / details / documents / questions"],
     synonyms: ["relevant", "applicable", "related"],
     antonyms: ["irrelevant", "unrelated"],
@@ -1040,16 +1072,20 @@ const EXT_VOCAB = {
     ]
   },
   "allocate": {
+    kk: "ˋæləˏket",
     collocations: ["allocate funds / resources / a budget", "allocate A to B（把 A 分配給 B）", "allocate A for B（撥 A 作為 B 的用途）", "budget allocation"],
     synonyms: ["assign", "allot", "earmark (for)"],
     family: [["allocate", "v.", "分配、撥出"], ["allocation", "n.", "分配、配額"]],
     usage: ["allocate 是「依計畫分配」預算、人力、時間；distribute 偏向「發放、分送」（distribute flyers）。", "earmark A for B：把 A 指定給特定用途，商業新聞常見。"],
     examples: [
       { en: "The board has <b>allocated</b> an additional $2 million to the research and development division.", zh: "董事會已額外撥給研發部門 200 萬美元。" },
-      { en: "Office space will be <b>allocated</b> according to the size of each team.", zh: "辦公空間將依各團隊人數分配。" }
+      { en: "Office space will be <b>allocated</b> according to the size of each team.", zh: "辦公空間將依各團隊人數分配。" },
+      { en: "The marketing department has been <b>allocated</b> a larger budget for the upcoming product launch.", zh: "行銷部已獲撥更多預算，用於即將推出的新產品發表。" },
+      { en: "The <b>allocation</b> of parking spaces will be announced at next week's staff meeting.", zh: "停車位的分配方式將在下週員工會議上公布。" }
     ]
   },
   "provision": {
+    kk: "prəˋvɪʒən",
     collocations: ["a provision in / of the contract", "under the provisions of + 合約", "make provision(s) for + 名詞", "the provision of + 服務（提供…）"],
     synonyms: ["clause（條款）", "stipulation（規定）", "supply（提供）"],
     family: [["provide", "v.", "提供"], ["provision", "n.", "條款；提供；預先準備"], ["provisional", "adj.", "暫時的"], ["provider", "n.", "提供者"], ["provided (that)", "conj.", "只要、假如"]],
@@ -1060,6 +1096,7 @@ const EXT_VOCAB = {
     ]
   },
   "complimentary": {
+    kk: "ˏkɑmpləˋmɛntərɪ",
     collocations: ["complimentary breakfast / shuttle / ticket / upgrade", "be complimentary about + 名詞"],
     synonyms: ["free of charge", "at no extra cost", "on the house（店家請客）"],
     antonyms: ["critical（批評的，對應「讚美的」）"],
@@ -1071,6 +1108,7 @@ const EXT_VOCAB = {
     ]
   },
   "waive": {
+    kk: "wev",
     collocations: ["waive a fee / charge / penalty / requirement", "waive the right to + V", "sign a waiver（簽署免責聲明）"],
     synonyms: ["forgo（放棄權利）", "set aside（不予適用）"],
     antonyms: ["impose", "enforce", "charge"],
@@ -1082,6 +1120,7 @@ const EXT_VOCAB = {
     ]
   },
   "respectively": {
+    kk: "rɪˋspɛktɪvlɪ",
     collocations: ["A and B ..., respectively", "their respective departments / roles / offices"],
     family: [["respect", "n. / v.", "尊重"], ["respective", "adj.", "各自的"], ["respectively", "adv.", "分別地"], ["respectful", "adj.", "恭敬的"], ["respectfully", "adv.", "恭敬地"]],
     usage: ["respectively 放在句尾或逗號後，表示前後兩組依序對應。", "respective 放在名詞前：their respective offices（各自的辦公室）。"],
@@ -1091,13 +1130,16 @@ const EXT_VOCAB = {
     ]
   },
   "commensurate": {
+    kk: "kəˋmɛnʃərɪt",
     collocations: ["commensurate with experience / qualifications / responsibilities", "salary commensurate with experience"],
     synonyms: ["proportionate to", "in line with", "corresponding to"],
     antonyms: ["disproportionate"],
     usage: ["徵才廣告常見：Salary will be commensurate with experience.（薪資依經驗而定）", "介系詞固定用 with；proportionate 則搭 to。"],
     examples: [
       { en: "We offer a competitive salary <b>commensurate with</b> qualifications and experience.", zh: "我們提供與資歷及經驗相符的優渥薪資。" },
-      { en: "The bonus should be <b>commensurate with</b> the level of responsibility the role involves.", zh: "獎金應與該職位所承擔的責任相稱。" }
+      { en: "The bonus should be <b>commensurate with</b> the level of responsibility the role involves.", zh: "獎金應與該職位所承擔的責任相稱。" },
+      { en: "Many customers felt that the price was not <b>commensurate with</b> the quality of the service.", zh: "許多顧客覺得價格和服務品質不相稱。" },
+      { en: "The company's investment in staff training has not been <b>commensurate with</b> its rapid expansion.", zh: "公司在員工訓練上的投入，跟不上它快速擴張的腳步。" }
     ]
   }
 };
@@ -1620,7 +1662,8 @@ const store = {
 };
 const TABS = ["vocab", "grammar", "reading", "quiz"];
 const PAGE = { vocab: 48, grammar: 24 };          // 每次顯示的數量（載入更多）
-const MIN_W = { vocab: 250, grammar: 380 };        // 卡片最小寬度，用來決定欄數
+const MIN_W = { vocab: 260, grammar: 380 };        // 卡片最小寬度，用來決定欄數
+const MAX_COLS = { vocab: 4, grammar: 3 };          // 最多欄數（桌面單字四欄）
 const QUIZ_SIZE = 10;                              // 每次測驗題數
 const state = {
   tab: store.get("tab", "vocab"),
@@ -1684,6 +1727,10 @@ const statusTag = w => w.status === "不熟" ? '<span class="status weak">不熟
                        w.status === "已複習" ? '<span class="status ok">已複習</span>' : "";
 const EXT_TAG = '<span class="ext-tag">延伸學習</span>';
 const findWord = w => VOCAB.find(x => x.word.toLowerCase() === String(w).toLowerCase());
+/* KK 音標存在 EXT_VOCAB[字].kk（不是每日紀錄的內容） */
+const kkOf = w => ((EXT_VOCAB[w.word] || {}).kk || "");
+const kkTag = w => { const k = kkOf(w); return k ? `<span class="kk" title="KK 音標">[${k}]</span>` : ""; };
+const hasExtContent = w => Object.keys(EXT_VOCAB[w.word] || {}).some(k => k !== "kk");
 const findGrammar = id => GRAMMAR.find(g => g.id === id);
 
 /* 面板內的「學習紀錄／延伸學習」切換 */
@@ -1714,7 +1761,7 @@ function vocabCard(w){
   ]);
   const star = isMarked("w:" + w.word) ? '<span class="star" title="已標記">★</span>' : "";
   return `<div class="card${open ? " is-open" : ""}" role="button" tabindex="0" data-kind="vocab" data-key="${key}" aria-expanded="${open}">
-    <div class="c-top"><span class="word">${w.word}</span>${posTags(w)}<span class="c-right">${star}${statusTag(w)}</span></div>
+    <div class="c-top"><span class="word">${w.word}</span>${posTags(w)}<span class="c-right">${star}${statusTag(w)}</span></div>${kkTag(w)}
     <span class="zh">${w.zh}</span>${snip}</div>`;
 }
 function vocabRec(w){
@@ -1748,11 +1795,11 @@ function vocabExt(w){
   return `<div class="v-body is-ext"><div class="v-ex"><p class="ext-note">延伸學習：不在每日學習紀錄中，供進一步複習</p>${col1}</div><div>${col2 || blk("常見搭配", '<p class="pending">—</p>')}</div><div>${col3 || ""}</div></div>`;
 }
 function vocabPanel(w, cx){
-  const key = vKey(w), hasExt = !!EXT_VOCAB[w.word];
+  const key = vKey(w), hasExt = hasExtContent(w);
   const actions = `<div class="p-actions">${ptabs(key, hasExt)}${markBtn("w:" + w.word)}${cx == null ? "" : `<button class="p-close" data-close="vocab" data-key="${key}">收合</button>`}</div>`;
   const head = cx == null
-    ? `<div class="p-head"><div><div class="c-top"><span class="word">${w.word}</span>${posTags(w)}${statusTag(w)}</div><span class="zh">${w.zh}</span></div>${actions}</div>`
-    : `<div class="p-bar"><span class="p-name">${w.word}</span>${actions}</div>`;
+    ? `<div class="p-head"><div><div class="c-top"><span class="word">${w.word}</span>${posTags(w)}${statusTag(w)}</div>${kkTag(w)}<span class="zh">${w.zh}</span></div>${actions}</div>`
+    : `<div class="p-bar"><span class="p-name">${w.word}${kkTag(w)}</span>${actions}</div>`;
   const body = hasExt && state.ptab[key] === "ext" ? vocabExt(w) : vocabRec(w);
   return `<div class="pnl vpanel${cx == null ? "" : " has-caret"}"${cx == null ? "" : ` style="--cx:${cx}%"`} data-panel="${key}">${head}${body}</div>`;
 }
@@ -1819,10 +1866,10 @@ const KIND = {
   grammar: { list: "#grammarList", more: "#grammarMore", key: g => g.id, card: grammarCard, panel: grammarPanel }
 };
 function colsFor(kind){
-  if (window.innerWidth <= 720) return 1;
   const m = $("main"), cs = getComputedStyle(m);
   const w = m.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  return Math.max(1, Math.floor((w + 12) / (MIN_W[kind] + 12)));
+  const gap = parseFloat(getComputedStyle($(KIND[kind].list)).columnGap) || 16;
+  return Math.max(1, Math.min(MAX_COLS[kind], Math.floor((w + gap) / (MIN_W[kind] + gap))));
 }
 function renderList(kind, items){
   const K = KIND[kind], el = $(K.list);
@@ -1880,7 +1927,7 @@ function renderReadingArea(){
   const paras = r.en.map((p, i) => `<p>${p}</p>${state.reading.showZh && r.zh[i] ? `<p class="zhp">${r.zh[i]}</p>` : ""}`).join("");
   const learned = r.words.filter(w => w.learned).map(w => {
     const v = findWord(w.w);
-    return `<li><button class="w" data-goword="${w.w}">${w.w}</button><span class="d">${v ? v.zh : ""}</span></li>`;
+    return `<li><button class="w" data-goword="${w.w}">${w.w}</button>${v ? kkTag(v) : ""}<span class="d">${v ? v.zh : ""}</span></li>`;
   }).join("");
   const fresh = r.words.filter(w => !w.learned).map(w => `<li><span class="w">${w.w}</span><span class="p">${w.pos || ""}</span><span class="d">${w.zh}</span></li>`).join("");
   area.innerHTML = `
@@ -1928,7 +1975,7 @@ function vocabItem(w, type){
   } else {
     options = shuffle([w.zh, ...others.slice(0, 3).map(x => x.zh)]);
     answer = options.indexOf(w.zh);
-    q = `<b>${w.word}</b>（${w.pos.join(" / ")}）的中文意思是？`;
+    q = `<b>${w.word}</b>${kkTag(w)}（${w.pos.join(" / ")}）的中文意思是？`;
   }
   return { kind: "v", type, key: "w:" + w.word, ref: w.word, ext: false, q, options, answer, w };
 }
@@ -1960,7 +2007,7 @@ function startQuiz(mode){
 function explainVocab(it, pick){
   const w = it.w, x = EXT_VOCAB[w.word] || {};
   const ex = (w.examples && w.examples[0]) || (x.examples && x.examples[0]);
-  let h = `<b>${w.word}</b>（${w.pos.join(" / ")}）${w.zh}`;
+  let h = `<b>${w.word}</b>${kkTag(w)}（${w.pos.join(" / ")}）${w.zh}`;
   if (pick != null && pick !== it.answer && it.type === "zh2en") {
     const c = (w.confusables || []).find(c => c.w === it.options[pick]);
     if (c) h += `<br>你選的 ${c.w}：${c.d}`;
@@ -2113,6 +2160,7 @@ function checkData(){
   const gSeen = {};
   GRAMMAR.forEach(g => { if (gSeen[g.title] || gSeen[g.id]) problems.push("重複文法單元：" + g.title); gSeen[g.title] = gSeen[g.id] = 1; });
   VOCAB.filter(w => !w.word || !w.pos || !w.pos.length || !w.zh).forEach(w => problems.push("單字缺少詞性或中文：" + (w.word || "(未命名)")));
+  VOCAB.filter(w => !kkOf(w)).forEach(w => problems.push("單字缺少 KK 音標（EXT_VOCAB." + w.word + ".kk）：" + w.word));
   GRAMMAR.filter(g => !g.concept || !g.when || !g.patterns || !g.patterns.length).forEach(g => problems.push("文法單元缺少內容：" + g.title));
   [...VOCAB, ...GRAMMAR].forEach(x => (x.examples || []).forEach(e => { if (!e.zh) problems.push("例句缺少中文：" + stripTags(e.en).slice(0, 40)); }));
   Object.keys(EXT_VOCAB).forEach(k => { if (!findWord(k)) problems.push("延伸單字找不到對應單字：" + k); });
