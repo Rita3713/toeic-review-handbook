@@ -538,8 +538,8 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 
 const META = {
   title: "英文學習總複習手冊",
-  coverage: "Day 1 – Day 12（2026-11-26 ～ 2026-12-11）",
-  lastUpdated: "2026-12-11"
+  coverage: "Day 1 – Day 15（2026-11-26 ～ 2026-12-16）",
+  lastUpdated: "2026-12-16"
 };
 
 const VOCAB = [
@@ -688,6 +688,47 @@ const VOCAB = [
     examples: [],
     confusables: [ { w: "commemorate", d: "v. 紀念" } ],
     history: ["Day 12 學習"]
+  },
+  {
+    word: "itinerary", pos: ["n."], zh: "行程表、旅行計畫",
+    day: 13, date: "2026-12-14", status: "新學", level: "700～800",
+    usage: ["Part 3／4 出差情境、Part 7 email 常見"],
+    examples: [],
+    confusables: [
+      { w: "agenda", d: "n. 議程（會議要討論的事項）" },
+      { w: "schedule", d: "n. 時間表、日程（用途最廣）" }
+    ],
+    history: ["Day 13 學習"]
+  },
+  {
+    word: "stipulate", pos: ["v."], zh: "（合約、法規）明文規定、要求",
+    day: 14, date: "2026-12-15", status: "新學", level: "800～900+",
+    usage: ["stipulate that + S + 原形（假設語氣，that 子句的動詞用原形）", "合約情境；Part 7 同義字 ＝ specify／require"],
+    examples: [
+      { en: "The contract <b>stipulates</b> that all deliveries must be made within 30 days of the order date.", zh: "合約規定，所有貨品須在訂購日起 30 天內交付。", src: "Day 14" },
+      { en: "As <b>stipulated</b> in the lease agreement, tenants are responsible for all routine maintenance costs.", zh: "依租賃合約的規定，房客須負擔所有例行維修費用。", src: "Day 14" },
+      { en: "The client <b>stipulated</b> that the final report be submitted in both English and Japanese.", zh: "客戶要求最終報告須以英文和日文兩種版本提交。", src: "Day 14" }
+    ],
+    confusables: [
+      { w: "stimulate", d: "v. 刺激、激發（拼字相近）" }
+    ],
+    history: ["Day 14 學習"]
+  },
+  {
+    word: "prospective", pos: ["adj."], zh: "潛在的、預期的、未來的（prospective clients）",
+    day: 15, date: "2026-12-16", status: "新學", level: "700～800",
+    usage: ["prospective + 人（clients／employees／tenants）：有意願、可能成為…的人", "Part 7 同義字 ＝ potential"],
+    examples: [
+      { en: "We will be hosting a product demonstration for several <b>prospective</b> clients next Thursday.", zh: "我們下週四將為幾位潛在客戶舉辦產品展示。", src: "Day 15" },
+      { en: "All <b>prospective</b> employees are required to complete a background check before receiving a formal job offer.", zh: "所有準員工在收到正式錄取通知前，都必須完成背景調查。", src: "Day 15" },
+      { en: "The real estate agent arranged a viewing of the office space for two <b>prospective</b> tenants.", zh: "房仲安排兩位有意承租的房客參觀這間辦公室。", src: "Day 15" }
+    ],
+    confusables: [
+      { w: "perspective", d: "n. 觀點、角度" },
+      { w: "prosperous", d: "adj. 繁榮的、富裕的" },
+      { w: "prospect", d: "n. 前景、可能性；潛在客戶" }
+    ],
+    history: ["Day 15 學習"]
   }
 ];
 
@@ -739,7 +780,8 @@ const GRAMMAR = [
       "Should 後面接原形；Were 後面接 to V 或 be 動詞後的內容，不能接 been 或原形 be；Had 後面接 p.p.。",
       "選項有 If 時：If 不倒裝，要寫成完整子句（If the contract had been…），所以「If ＋ 主詞 ＋ 原形／to V」都不對。",
       "Day 4 的關鍵：主詞後面是 to approve → 只有 Were 能接。",
-      "Day 12 週五複習第一次答對 Should + S + be p.p.（之前錯 2 次）。"
+      "Day 12 週五複習第一次答對 Should + S + be p.p.（之前錯 2 次）。",
+      "Had 倒裝的主句<b>不一定</b>是 would have p.p.：過去條件 ＋ 現在結果要用 would ＋ 原形，見「混合假設」單元（Day 15）。"
     ],
     practice: [
       { t: "Day 1", r: "x" }, { t: "Day 3 複習", r: "x" }, { t: "Day 4", r: "x" },
@@ -762,28 +804,71 @@ const GRAMMAR = [
     ],
     steps: [
       "看到「_____ it not for + 名詞」→ 只有 Were 或 Had（it not been for）能用；Should 後面要接原形動詞，這裡沒有動詞。",
-      "再看主句：would + 原形 → Were it not for；would have p.p. → Had it not been for。"
+      "再看主句：would + 原形 → Were it not for；would have p.p. → Had it not been for。",
+      "選項裡沒有完整正確的 Were it not for／Had it not been for 時，Without／But for 就是答案（不分時態）。"
     ],
     examples: [
       { en: "<b>Were it not for</b> the generous subsidies provided by the local government, the company would not be able to keep its prices so competitive.", zh: "要不是有地方政府提供的大筆補助，這家公司無法把價格維持得這麼有競爭力。", src: "Day 9" },
-      { en: "<b>Had it not been for</b> the prompt response of the IT support team, the system outage would have disrupted operations for the entire week.", zh: "要不是 IT 支援團隊迅速處理，這次系統當機會讓整週的營運都受到影響。", src: "Day 12" }
+      { en: "<b>Had it not been for</b> the prompt response of the IT support team, the system outage would have disrupted operations for the entire week.", zh: "要不是 IT 支援團隊迅速處理，這次系統當機會讓整週的營運都受到影響。", src: "Day 12" },
+      { en: "<b>Without</b> the timely intervention of the regional director, the negotiations with our largest supplier would have collapsed last month.", zh: "要不是區域總監及時介入，上個月和我們最大供應商的談判就會破局。", src: "Day 13" },
+      { en: "<b>Had it not been for</b> the additional funding secured by the finance director, the company would have been forced to postpone the expansion of its overseas operations last year.", zh: "要不是財務長爭取到額外資金，公司去年就會被迫延後海外營運的擴張。", src: "Day 14" }
     ],
     compare: {
       head: ["比較", "Were it not for", "Had it not been for"],
       rows: [
         ["時間", "與現在事實相反", "與過去事實相反"],
         ["主句", "would ＋ 原形", "would have p.p."],
-        ["常見錯誤", "選成 Should（Should 不能接 it not for）", "少了 been（Had it not for ✗）"]
+        ["常見錯誤", "選成 Should（Should 不能接 it not for）", "少了 been（Had it not for ✗）"],
+        ["可代換成", "Without／But for ＋ N", "Without／But for ＋ N"]
       ]
     },
     remind: [
       "時態要看<b>主句</b>：Day 9 句中的 provided 只是分詞修飾 subsidies，不代表時態；主句是 would be able（現在）→ Were it not for。",
       "混合假設也成立：Had it not been for（過去）＋ would be able（現在的結果）。Day 9 不能選 Had 是因為選項少了 been。",
       "Day 9、Day 12 兩次都選了 Should：<b>Should 沒有 it not for 的固定句型</b>，這個句型只有 Were it not for 和 Had it not been for 兩種。",
-      "Day 12 的主句是 would have disrupted（過去）→ Had it not been for；Should it not be for／Unless it had been for 都不是正確句型。"
+      "Day 12 的主句是 would have disrupted（過去）→ Had it not been for；Should it not be for／Unless it had been for 都不是正確句型。",
+      "Day 13：時態判斷對了（would have collapsed → 過去），但選了少了 been 的 Had it not for。要背完整一串：Had it not been for ＝ Without ＝ But for。",
+      "Day 14：句型記對了，卻選了 Were it not for；主句 would have been forced…last year 是過去 → Had it not been for。<b>先看主句時態，再選句型</b>。",
+      "錯法一直在進步：選 Should（Day 9、12）→ 少了 been（Day 13）→ 句型對、時態沒看（Day 14）。"
     ],
-    practice: [ { t: "Day 9", r: "x" }, { t: "Day 12", r: "x" } ],
-    days: "Day 9、12"
+    practice: [ { t: "Day 9", r: "x" }, { t: "Day 12", r: "x" }, { t: "Day 13", r: "x" }, { t: "Day 14", r: "x" } ],
+    days: "Day 9、12、13、14"
+  },
+  {
+    id: "g-mixed-conditional",
+    title: "混合假設：過去條件 → 現在結果",
+    cat: "假設語氣與倒裝",
+    summary: "if 子句和主句各自看時間線索；過去的條件（had p.p.）可以搭配現在的結果（would + 原形）。",
+    concept: "假設語氣的 if 子句和主句，時間不一定相同。常見的是「過去如果…，現在就會…」：if 子句用 <b>had p.p.</b>（或倒裝 <b>Had + S + p.p.</b>），主句用 <b>would + 原形</b>。",
+    when: "說明過去的決定或事件造成現在的結果，例如「三年前沒升級系統的話，現在就處理不了這麼多訂單」。主句常出現 now、today、currently、the current… 這類現在的時間線索。",
+    patterns: [
+      { f: "If + S + had p.p.…, S + would + 原形（now／today）", m: "過去條件 → 現在結果" },
+      { f: "Had + S + (not) p.p.…, S + would + 原形", m: "倒裝版（省略 if）" },
+      { f: "對照：Had + S + p.p.…, S + would have p.p.", m: "條件和結果都是過去（一般的過去假設）" }
+    ],
+    steps: [
+      "第 1 步：if 子句（或 Had 倒裝）找時間線索 → three years ago 等過去 → had p.p.。",
+      "第 2 步：主句另外找時間線索 → now／today／currently／the current… → 現在 → would + 原形；last year 等過去 → would have p.p.。",
+      "兩邊時間不同時，主句<b>不一定</b>要配 would have p.p.。"
+    ],
+    examples: [
+      { en: "Had the company not upgraded its logistics system three years ago, it <b>would be</b> unable to handle the current volume of online orders.", zh: "要是公司三年前沒有升級物流系統，現在就無法處理目前的網路訂單量。", src: "Day 15" }
+    ],
+    compare: {
+      head: ["比較", "混合假設", "過去假設"],
+      rows: [
+        ["if 子句", "had p.p.（過去）", "had p.p.（過去）"],
+        ["主句", "would ＋ 原形（現在）", "would have p.p.（過去）"],
+        ["主句的時間線索", "now、today、the current…", "last year、at that time…"]
+      ]
+    },
+    remind: [
+      "Day 15 看到 Had 倒裝就直接配 would have been，沒有看主句的 the current volume（現在）。",
+      "和 Day 14 是同一個問題：時態要用<b>句子裡的時間線索</b>判斷，不要只看句型。",
+      "will be 是直說法，不是假設；had been 不能當主句的動詞。"
+    ],
+    practice: [ { t: "Day 15", r: "x" } ],
+    days: "Day 15"
   },
   {
     id: "g-of-which",
@@ -938,6 +1023,19 @@ const GRAMMAR = [
 ];
 
 const UPDATES = [
+  {
+    date: "2026-12-16",
+    title: "補入 Day 13–15",
+    range: "Day 13 – Day 15（2026-12-14 ～ 2026-12-16）",
+    addedVocab: 3, addedGrammar: 1,
+    notes: [
+      "新單字：itinerary、stipulate、prospective（皆為新學）。stipulate、prospective 的例句取自紀錄的「單字例句」區；itinerary 是在單字例句開始記錄前學的，紀錄中沒有例句。",
+      "文法：固定倒裝句型補 Day 13（Without）、Day 14（Had it not been for）的例句與練習結果；新增「混合假設：過去條件 → 現在結果」單元（Day 15）。",
+      "延伸學習：三個新字補 KK 音標、搭配詞與商務例句（itinerary 用 Rita 選定的 2 句）；新增混合假設的延伸內容、1 篇閱讀（出差行程信件）、5 題測驗。",
+      "這次依 Rita 要求提前在週三更新；週五排程更新從 Day 16 接續。"
+    ],
+    pending: []
+  },
   {
     date: "2026-12-11",
     title: "例句加上中文翻譯",
@@ -1141,6 +1239,38 @@ const EXT_VOCAB = {
       { en: "Many customers felt that the price was not <b>commensurate with</b> the quality of the service.", zh: "許多顧客覺得價格和服務品質不相稱。" },
       { en: "The company's investment in staff training has not been <b>commensurate with</b> its rapid expansion.", zh: "公司在員工訓練上的投入，跟不上它快速擴張的腳步。" }
     ]
+  },
+  "itinerary": {
+    kk: "aɪˋtɪnəˏrɛrɪ",
+    collocations: ["a detailed / revised / tentative itinerary", "make changes to the itinerary", "add A to the itinerary", "travel itinerary"],
+    synonyms: ["travel plan", "schedule（較廣義）"],
+    usage: ["itinerary 是旅行或出差的行程（交通、住宿、地點）；agenda 是會議議程；schedule 是一般的時間安排。", "Part 7 常問「根據行程表，某一天要做什麼」。"],
+    examples: [
+      { en: "Please find attached the revised <b>itinerary</b> for your business trip to Singapore.", zh: "附件是您新加坡出差的修訂版行程表，請查收。" },
+      { en: "Due to the flight cancellation, the travel agent had to make several changes to our <b>itinerary</b>.", zh: "因為班機取消，旅行社只好修改了我們行程中的好幾個地方。" }
+    ]
+  },
+  "stipulate": {
+    kk: "ˋstɪpjəˏlet",
+    collocations: ["stipulate that + S + (should) + 原形", "as stipulated in the contract / agreement", "the terms stipulated in + 文件"],
+    synonyms: ["specify", "require", "set forth"],
+    family: [["stipulate", "v.", "明文規定"], ["stipulation", "n.", "規定、條款"]],
+    usage: ["stipulate that 後面的動詞用原形（假設語氣），和 require／insist／recommend that 一樣：…stipulates that the fee be paid…。", "Part 7 同義字題：stipulate ≈ specify。"],
+    examples: [
+      { en: "The agreement <b>stipulates</b> that the supplier be notified at least 14 days before any changes to the order.", zh: "協議規定，訂單如有任何變更，須至少提前 14 天通知供應商。" },
+      { en: "Payment must be made in accordance with the terms <b>stipulated</b> in Section 4 of the contract.", zh: "付款須依照合約第 4 節所規定的條款辦理。" }
+    ]
+  },
+  "prospective": {
+    kk: "prəˋspɛktɪv",
+    collocations: ["prospective clients / customers / buyers", "prospective employees / candidates / tenants", "prospective students"],
+    synonyms: ["potential", "would-be", "future"],
+    family: [["prospect", "n.", "前景；潛在客戶"], ["prospective", "adj.", "潛在的、未來的"]],
+    usage: ["prospective 修飾人，表示「有意願、可能成為…的人」；Part 7 同義字常考 potential。", "perspective（觀點）、prosperous（繁榮的）拼字相近，注意別選錯。"],
+    examples: [
+      { en: "The brochure is designed to answer the most common questions from <b>prospective</b> buyers.", zh: "這本手冊是為了回答潛在買家最常提出的問題而設計的。" },
+      { en: "<b>Prospective</b> candidates should submit a résumé and two letters of reference by March 31.", zh: "有意應徵者請於 3 月 31 日前提交履歷與兩封推薦信。" }
+    ]
   }
 };
 
@@ -1170,6 +1300,18 @@ const EXT_GRAMMAR = {
     examples: [
       { en: "<b>But for</b> the timely intervention of the IT team, the data would have been lost.", zh: "要不是 IT 團隊及時介入，資料就會遺失了。", note: "But for ＝ Had it not been for（主句 would have p.p.）。" },
       { en: "<b>Without</b> your continued support, we would not be able to offer these services.", zh: "若沒有您持續的支持，我們無法提供這些服務。", note: "Without ＝ Were it not for（主句 would + 原形）。" }
+    ]
+  },
+  "g-mixed-conditional": {
+    situations: ["檢討過去的決策對現在的影響：年度報告、會議檢討、商業新聞。", "說明現況的原因：If we had expanded the warehouse, we would have more space now."],
+    toeic: ["Part 5 主句空格的選項常放 will be／would be／would have been／had been，要先找主句的時間線索。", "常見的現在時間線索：now、today、currently、at present、the current…、this year。"],
+    errors: [
+      { x: "If we had hired more staff last year, we would have been less busy now.", o: "If we had hired more staff last year, we would be less busy now.", why: "主句有 now（現在）→ would + 原形。" },
+      { x: "Had the company invested earlier, it will be the market leader today.", o: "Had the company invested earlier, it would be the market leader today.", why: "假設語氣的主句不用 will。" }
+    ],
+    examples: [
+      { en: "If the firm had not relocated its headquarters last year, it <b>would</b> still <b>be paying</b> twice as much in rent.", zh: "要是公司去年沒有搬遷總部，現在仍得支付兩倍的租金。", note: "過去條件（last year）＋ 現在結果（still be paying）。" },
+      { en: "<b>Had</b> we <b>signed</b> the contract in January, we <b>would have</b> the equipment in place by now.", zh: "要是我們一月就簽約，現在設備早就到位了。", note: "by now 是現在 → would ＋ 原形。這裡的 have 是「擁有」的原形動詞，不是 would have p.p.。" }
     ]
   },
   "g-of-which": {
@@ -1620,6 +1762,47 @@ const READINGS = [
       { q: "How can an organization avoid paying the registration fee?", options: ["By registering before January 31", "By sending a speaker to the summit", "By registering a group of five or more people", "By staying at a partner hotel"], answer: 2, explain: "the registration fee will be waived entirely for groups of five or more。1 月 31 日前報名只有 8 折。" },
       { q: "What are speakers required to do?", options: ["Arrive on March 8", "Submit their slides by February 20", "Pay a 20% deposit", "Visit the exhibition hall"], answer: 1, explain: "Speakers must submit their presentation slides by February 20。" }
     ]
+  },
+  {
+    id: "r-2026-12-16-itinerary",
+    date: "2026-12-16",
+    topic: "出差・行程",
+    title: "Your Itinerary for the Osaka Trade Fair",
+    kind: "商務信件",
+    en: [
+      "Dear Ms. Park,",
+      "Please find attached your revised <b>itinerary</b> for the Osaka Trade Fair from June 3 to 6. Your meeting with Kanto Electronics is <b>tentatively</b> scheduled for the morning of June 4, but the time may change once their team confirms.",
+      "As you requested, visits to two <b>prospective</b> clients have been added on June 5. <em>Had the organizers not extended</em> the fair by one day, there <em>would be</em> no time for these visits in your current schedule. Your hotel is a five-minute walk from the <i>venue</i> and offers a <b>complimentary</b> shuttle every morning.",
+      "Please note that our travel policy <b>stipulates</b> that all receipts <em>be submitted</em> within ten days of your return. The finance department has <b>allocated</b> a daily meal <i>allowance</i> of ¥8,000, and any amount above this will not be <i>eligible for</i> <b>reimbursement</b> unless it is approved in advance.",
+      "<em>Should you need</em> to make any changes, please let me know by Friday so that I can <b>expedite</b> the booking.",
+      "Best regards,<br>Emma Hughes<br>Travel Coordinator, Northgate Industries"
+    ],
+    zh: [
+      "Park 小姐您好：",
+      "附件是您 6 月 3 日至 6 日大阪商展的修訂版行程表。您和 Kanto Electronics 的會議暫定在 6 月 4 日上午，但對方團隊確認後，時間可能會調整。",
+      "依您的要求，6 月 5 日已加入拜訪兩位潛在客戶的行程。要是主辦單位沒有把展期延長一天，您目前的行程裡就沒有時間安排這些拜訪。您的飯店距離會場步行五分鐘，每天早上提供免費接駁。",
+      "請注意，公司的差旅規定要求所有收據須在返回後十天內繳交。財務部撥給的每日餐費津貼為 8,000 日圓，超出的金額除非事先核准，否則無法報銷。",
+      "如需更改任何行程，請在週五前告訴我，以便我盡快處理訂位。",
+      "敬祝 商祺<br>Emma Hughes<br>Northgate Industries 差旅專員"
+    ],
+    words: [
+      { w: "itinerary", learned: true }, { w: "tentatively", learned: true }, { w: "prospective", learned: true },
+      { w: "complimentary", learned: true }, { w: "stipulate", learned: true }, { w: "allocate", learned: true },
+      { w: "reimbursement", learned: true }, { w: "expedite", learned: true },
+      { w: "venue", pos: "n.", zh: "（活動）場地、會場" },
+      { w: "allowance", pos: "n.", zh: "津貼、補助額度" },
+      { w: "eligible for", pos: "phr.", zh: "有資格獲得…" }
+    ],
+    grammar: [
+      "<b>Had the organizers not extended…, there would be…</b>：混合假設。條件是過去（展期已經延長），結果是現在（your current schedule）→ 主句用 would ＋ 原形。",
+      "<b>stipulates that all receipts be submitted</b>：stipulate that ＋ S ＋ 原形（這裡是被動 be submitted）。",
+      "<b>Should you need…</b> ＝ If you should need…（倒裝），主句是祈使句 please let me know。"
+    ],
+    questions: [
+      { q: "Why is there time to visit the prospective clients?", options: ["The meeting with Kanto Electronics was canceled.", "The trade fair was extended by one day.", "Ms. Park will arrive a day early.", "The hotel is close to the venue."], answer: 1, explain: "第三段：Had the organizers not extended the fair by one day, there would be no time… → 因為展期延長一天，才有時間拜訪。這句是混合假設。" },
+      { q: "What is stated about the meeting with Kanto Electronics?", options: ["It will be held at the hotel.", "Its time has not been finalized.", "It was moved to June 5.", "It will be led by Emma Hughes."], answer: 1, explain: "tentatively scheduled… the time may change once their team confirms → 時間還沒確定。" },
+      { q: "What must Ms. Park do to be reimbursed for her expenses?", options: ["Submit her receipts within ten days of returning", "Keep her total spending under ¥8,000", "Book the hotel shuttle in advance", "Send her receipts to Kanto Electronics"], answer: 0, explain: "travel policy stipulates that all receipts be submitted within ten days of your return。¥8,000 是每日餐費的上限，不是總額。" }
+    ]
   }
 ];
 
@@ -1648,7 +1831,12 @@ const QUIZ = [
   { id: "j-were-it", type: "judge", ref: "g-were-it-not-for", ext: false, q: "Were it not for your help, we would have missed the deadline.", options: ["正確", "錯誤"], answer: 1, explain: "主句 would have missed 是過去 → Had it not been for your help。" },
   { id: "j-once-signed", type: "judge", ref: "g-participle", ext: false, q: "Once signed, the agreement cannot be changed without written consent.", options: ["正確", "錯誤"], answer: 0, explain: "協議是被簽署 → signed，句子正確。" },
   { id: "j-commensurate", type: "judge", ref: "commensurate", ext: false, q: "The salary will be commensurate to your experience.", options: ["正確", "錯誤"], answer: 1, explain: "commensurate 固定搭配 with → commensurate with your experience。" },
-  { id: "j-although", type: "judge", ref: "g-prep-conj", ext: false, q: "Although the delay, the project was completed on budget.", options: ["正確", "錯誤"], answer: 1, explain: "although 要接子句 → Despite the delay／Although there was a delay。" }
+  { id: "j-although", type: "judge", ref: "g-prep-conj", ext: false, q: "Although the delay, the project was completed on budget.", options: ["正確", "錯誤"], answer: 1, explain: "although 要接子句 → Despite the delay／Although there was a delay。" },
+  { id: "c-stipulate", type: "colloc", ref: "stipulate", ext: false, q: "The lease stipulates that the tenant _____ the landlord 60 days before moving out.", options: ["notifies", "notify", "will notify", "notified"], answer: 1, explain: "stipulate that + S + 原形（假設語氣），主詞是第三人稱單數也用原形 notify。" },
+  { id: "c-itinerary", type: "colloc", ref: "itinerary", ext: true, q: "The travel agent e-mailed a detailed _____ listing all flights and hotel reservations.", options: ["agenda", "itinerary", "minutes", "invoice"], answer: 1, explain: "列出班機和飯店的是 itinerary（行程表）；agenda 是會議議程、minutes 是會議紀錄、invoice 是發票。" },
+  { id: "s-prospective", type: "syn", ref: "prospective", ext: true, q: "The company held an open house for prospective customers.<br>The word “prospective” is closest in meaning to", options: ["potential", "perspective", "prosperous", "previous"], answer: 0, explain: "prospective ＝ potential（潛在的）。perspective（觀點）、prosperous（繁榮的）是拼字相近的干擾字。" },
+  { id: "g-mixed", type: "grammar", ref: "g-mixed-conditional", ext: false, q: "If the company had expanded its warehouse last year, it _____ enough space for the current inventory.", options: ["will have", "would have had", "would have", "had had"], answer: 2, explain: "條件是過去（last year），主句有 the current inventory（現在）→ would ＋ 原形 have。would have had 是條件和結果都在過去的假設。" },
+  { id: "j-had-not-for", type: "judge", ref: "g-were-it-not-for", ext: false, q: "Had it not for the quick response of the staff, the fire would have spread to the warehouse.", options: ["正確", "錯誤"], answer: 1, explain: "Had 版本一定要有 been → Had it not been for the quick response…（也可以換成 Without／But for）。" }
 ];
 
 /* =====================================================================
