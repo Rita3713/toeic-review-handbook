@@ -167,7 +167,7 @@ main.container{padding-top:28px;padding-bottom:72px}
 .fb .kk{margin:0 2px}
 .wl li{flex-wrap:wrap;row-gap:0}
 .wl .kk{font-size:12.5px}
-.wl .kk + .d{flex-basis:100%;font-size:13.5px}
+.wl .kk ~ .d{flex-basis:100%;font-size:13.5px}
 .g-card{gap:8px;padding:18px 20px}
 .g-title{font-size:16px;font-weight:600;line-height:1.45;color:var(--text)}
 .cat{font-size:12px;color:var(--text-3)}
@@ -428,6 +428,41 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
   .q-card{padding:18px 16px 20px}
   .q-card .qtext{font-size:16px}
 }
+/* ---------- 發音（瀏覽器內建朗讀） ---------- */
+.say{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;padding:0;border-radius:50%;color:var(--text-3);vertical-align:middle;transition:color .15s,background .15s}
+.say svg{width:15px;height:15px}
+.say:hover{color:var(--accent-2);background:var(--accent-weak)}
+.say.is-playing{color:var(--accent);background:var(--accent-weak)}
+.say.is-playing .w2{animation:saypulse 1s ease-in-out infinite}
+@keyframes saypulse{50%{opacity:.2}}
+.no-tts .say,.no-tts .say-only{display:none !important}
+.kk-row{display:flex;align-items:center;gap:2px;min-width:0}
+.kk-row .say{margin:-6px 0}
+.card .kk-row{margin-top:-4px}
+.card .kk-row .kk{margin-top:0}
+.p-head .kk-row{margin-top:3px}
+.p-head .kk-row .kk{display:inline;margin-top:0}
+.p-name{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 2px}
+.p-name .say{margin:-6px 0}
+.ex-list .ex{position:relative;padding-left:32px}
+.ex > .say{position:absolute;left:-2px;top:0}
+.article p{position:relative;padding-left:34px}
+.article p > .say{position:absolute;left:-2px;top:2px}
+.article p.is-reading{background:var(--accent-weak);border-radius:var(--r-sm);box-shadow:0 0 0 6px var(--accent-weak)}
+.wl .say{width:24px;height:24px;margin:-4px 0;align-self:center}
+.wl .say svg{width:14px;height:14px}
+.r-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.read-all{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:13.5px;color:var(--text-2);white-space:nowrap}
+.read-all svg{width:12px;height:12px}
+.read-all:hover{color:var(--text);border-color:var(--text-3)}
+.read-all .i-stop{display:none}
+.read-all.is-playing{color:var(--accent-2);border-color:var(--accent-line);background:var(--accent-weak)}
+.read-all.is-playing .i-play{display:none}
+.read-all.is-playing .i-stop{display:inline}
+@media (max-width:720px){
+  .ex-list .ex{padding-left:30px}
+  .article p{padding-left:30px}
+}
 </style>
 </head>
 <body>
@@ -480,6 +515,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
             <option value="az">A–Z</option>
           </select>
         </label>
+        <label class="select say-only"><span class="lbl">例句口音</span><select class="accent-sel" aria-label="例句口音"><option value="us">美式</option><option value="gb">英式</option></select></label>
         <button class="switch" id="hideZh" aria-pressed="false"><i></i>遮住中文</button>
         <span class="sep"></span>
         <button class="link-btn" data-expand="vocab">全部展開</button>
@@ -501,6 +537,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
       </div>
       <div class="tb-sub">
         <p class="hint" id="grammarHint"></p>
+        <label class="select say-only"><span class="lbl">例句口音</span><select class="accent-sel" aria-label="例句口音"><option value="us">美式</option><option value="gb">英式</option></select></label>
         <span class="sep"></span>
         <button class="link-btn" data-expand="grammar">全部展開</button>
         <button class="link-btn" data-collapse="grammar">全部收合</button>
@@ -1859,6 +1896,7 @@ const state = {
   pos: "全部", status: "全部", cat: "全部", sort: "order",
   markedOnly: false, gMarkedOnly: false,
   hideZh: store.get("hideZh", false),
+  accent: store.get("accent", "us"),               // 例句與閱讀的朗讀口音：us 美式／gb 英式（單字固定美式）
   expandAll: { vocab: false, grammar: false },
   limit: { ...PAGE },
   ptab: {},                                        // 面板內：rec 學習紀錄／ext 延伸學習
@@ -1909,7 +1947,7 @@ const posClass = p => ({ "v.": "v", "n.": "n", "adj.": "adj", "adv.": "adv" })[p
 const vKey = w => "v-" + w.word.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const blk = (title, inner, cls) => `<section class="blk${cls ? " " + cls : ""}"><h4>${title}</h4>${inner}</section>`;
 const ul = (arr, cls) => `<ul${cls ? ` class="${cls}"` : ""}>${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
-const exList = arr => `<div class="ex-list">${arr.map(e => `<p class="ex">${e.en}${e.zh ? `<span class="ex-zh">${e.zh}</span>` : ""}${e.note ? `<span class="ex-note">解析：${e.note}</span>` : ""}</p>`).join("")}</div>`;
+const exList = arr => `<div class="ex-list">${arr.map(e => `<p class="ex">${sayBtn(e.en, "sent")}${e.en}${e.zh ? `<span class="ex-zh">${e.zh}</span>` : ""}${e.note ? `<span class="ex-note">解析：${e.note}</span>` : ""}</p>`).join("")}</div>`;
 const posTags = w => w.pos.map(p => `<span class="pos ${posClass(p)}">${p}</span>`).join("");
 const statusTag = w => w.status === "不熟" ? '<span class="status weak">不熟</span>' :
                        w.status === "已複習" ? '<span class="status ok">已複習</span>' : "";
@@ -1920,6 +1958,115 @@ const kkOf = w => ((EXT_VOCAB[w.word] || {}).kk || "");
 const kkTag = w => { const k = kkOf(w); return k ? `<span class="kk" title="KK 音標">[${k}]</span>` : ""; };
 const hasExtContent = w => Object.keys(EXT_VOCAB[w.word] || {}).some(k => k !== "kk");
 const findGrammar = id => GRAMMAR.find(g => g.id === id);
+
+/* ---------- 發音：用瀏覽器內建的語音朗讀，不需要音檔 ----------
+   單字固定美式（與 KK 音標一致）；例句與閱讀文章依「例句口音」設定。
+   聲音由裝置提供，不同裝置聽起來會不一樣；瀏覽器不支援時自動隱藏喇叭。 */
+const SAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>';
+function plainText(html){ const t = document.createElement("template"); t.innerHTML = String(html).replace(/,?\s*<br\s*\/?>\s*/gi, ", "); return t.content.textContent.replace(/\s+/g, " ").trim(); }
+const sayBtn = (text, as, extra) => {
+  const t = plainText(text), word = as === "word";
+  return `<button type="button" class="say" data-say="${escapeHtml(t)}" data-say-as="${as}"${extra || ""} title="${word ? "播放發音" : "播放句子"}" aria-label="${word ? "播放發音：" + escapeHtml(t) : "播放句子"}">${SAY_ICON}</button>`;
+};
+const accentSel = label => `<label class="select say-only"><span class="lbl">${label}</span><select class="accent-sel" aria-label="${label}"><option value="us">美式</option><option value="gb">英式</option></select></label>`;
+const Speech = (() => {
+  const syn = ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) ? window.speechSynthesis : null;
+  let voices = [], token = 0;
+  const now = { key: null, read: null, pi: -1 };      // 正在播放的內容（重新繪製畫面後用來恢復播放中的樣式）
+  const NOVELTY = /bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+  const load = () => { voices = syn ? syn.getVoices() : []; };
+  const score = v => (/natural|neural|premium|enhanced/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 4 : 0) +
+    (/samantha|daniel|serena|aria|jenny|ava|guy|sonia|libby|ryan|kate|karen/i.test(v.name) ? 2 : 0) - (NOVELTY.test(v.name) ? 20 : 0);
+  function voiceFor(lang, localOnly){
+    const L = lang.toLowerCase();
+    return voices.filter(v => String(v.lang).replace("_", "-").toLowerCase() === L && (!localOnly || v.localService))
+                 .sort((a, b) => score(b) - score(a))[0] || null;
+  }
+  const gbOff = () => voices.length > 0 && !voiceFor("en-GB");      // 這台裝置沒有英式語音
+  const sentLang = () => state.accent === "gb" && !gbOff() ? "en-GB" : "en-US";
+  /* 長段落切成句子再唸，避免部分瀏覽器唸太長會中斷 */
+  function split(text){
+    if (text.length <= 220) return [text];
+    const out = [];
+    (text.match(/[^.!?]+(?:[.!?]+["'”’)]*|$)\s*/g) || [text]).forEach(p => {
+      if (out.length && (out[out.length - 1] + p).length <= 220) out[out.length - 1] += p; else out.push(p);
+    });
+    return out.map(x => x.trim()).filter(Boolean);
+  }
+  function sync(){
+    $$(".say.is-playing, .read-all.is-playing").forEach(b => b.classList.remove("is-playing"));
+    $$(".article p.is-reading").forEach(p => p.classList.remove("is-reading"));
+    $$(".read-all span").forEach(x => { x.textContent = "朗讀全文"; });
+    if (now.read && state.reading.open === now.read) {
+      $$(".read-all").forEach(b => { b.classList.add("is-playing"); b.querySelector("span").textContent = "停止朗讀"; });
+      const p = document.querySelector(`.article p[data-pi="${now.pi}"]`);
+      if (p) { p.classList.add("is-reading"); p.querySelector(".say").classList.add("is-playing"); }
+    } else if (now.key) {
+      $$(".say").forEach(b => { if (b.dataset.sayAs + "|" + b.dataset.say === now.key) b.classList.add("is-playing"); });
+    }
+  }
+  function clear(){ now.key = null; now.read = null; now.pi = -1; sync(); }
+  function stop(){ token++; if (syn) syn.cancel(); clear(); }
+  function run(chunks, read){
+    if (!syn) return;
+    const t = ++token;
+    syn.cancel(); if (syn.paused) syn.resume();
+    now.read = read || null;
+    let i = 0;
+    const next = () => {
+      if (t !== token) return;
+      if (i >= chunks.length) { clear(); return; }
+      const c = chunks[i++], parts = split(c.text);
+      now.key = c.key; now.pi = c.pi == null ? -1 : c.pi; sync();
+      if (read) { const p = document.querySelector(`.article p[data-pi="${now.pi}"]`); if (p) { const r = p.getBoundingClientRect(); if (r.top < $(".bar").offsetHeight || r.bottom > window.innerHeight) p.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+      let j = 0;
+      const speak = localOnly => {
+        if (t !== token) return;
+        if (j >= parts.length) { next(); return; }
+        const u = new SpeechSynthesisUtterance(parts[j]), v = voiceFor(c.lang, localOnly);
+        u.lang = c.lang; if (v) u.voice = v; u.rate = 1;
+        u.onend = () => { if (t !== token) return; j++; speak(localOnly); };
+        u.onerror = e => {
+          if (t !== token || e.error === "interrupted" || e.error === "canceled") return;
+          if (!localOnly && v && !v.localService) speak(true);       // 線上語音失敗（例如沒網路）時改用裝置內建語音
+          else { j++; speak(localOnly); }
+        };
+        syn.speak(u);
+      };
+      speak(false);
+    };
+    next();
+  }
+  function readAll(id, from){
+    const r = READINGS.find(x => x.id === id); if (!r) return;
+    if (from == null && now.read === id) { stop(); return; }
+    const lang = sentLang();
+    run(r.en.map((p, pi) => ({ text: plainText(p), lang, key: "sent|" + plainText(p), pi })).slice(from || 0), id);
+  }
+  function onSay(btn){
+    const as = btn.dataset.sayAs, text = btn.dataset.say, key = as + "|" + text;
+    if (btn.dataset.pi != null && now.read && now.read === state.reading.open) {   // 朗讀全文時點某一段：從那一段接著唸
+      if (+btn.dataset.pi === now.pi) stop(); else readAll(now.read, +btn.dataset.pi);
+      return;
+    }
+    if (now.key === key && !now.read) { stop(); return; }
+    run([{ text, lang: as === "word" ? "en-US" : sentLang(), key }]);
+  }
+  function accentUI(){
+    $$(".accent-sel").forEach(sel => {
+      const off = gbOff(), o = sel.querySelector('option[value="gb"]');
+      o.disabled = off; sel.title = off ? "這台裝置沒有英式語音，會用美式播放" : "";
+      sel.value = off ? "us" : state.accent;
+    });
+  }
+  if (!syn) document.documentElement.classList.add("no-tts");
+  else {
+    load();
+    syn.onvoiceschanged = () => { load(); accentUI(); };
+    window.addEventListener("pagehide", () => syn.cancel());
+  }
+  return { onSay, readAll, stop, sync, accentUI, isReading: id => now.read === id, voiceFor, get voices(){ return voices; } };
+})();
 
 /* 面板內的「學習紀錄／延伸學習」切換 */
 function ptabs(key, hasExt){
@@ -1949,7 +2096,7 @@ function vocabCard(w){
   ]);
   const star = isMarked("w:" + w.word) ? '<span class="star" title="已標記">★</span>' : "";
   return `<div class="card${open ? " is-open" : ""}" role="button" tabindex="0" data-kind="vocab" data-key="${key}" aria-expanded="${open}">
-    <div class="c-top"><span class="word">${w.word}</span>${posTags(w)}<span class="c-right">${star}${statusTag(w)}</span></div>${kkTag(w)}
+    <div class="c-top"><span class="word">${w.word}</span>${posTags(w)}<span class="c-right">${star}${statusTag(w)}</span></div><div class="kk-row">${kkTag(w)}${sayBtn(w.word, "word")}</div>
     <span class="zh">${w.zh}</span>${snip}</div>`;
 }
 function vocabRec(w){
@@ -1986,8 +2133,8 @@ function vocabPanel(w, cx){
   const key = vKey(w), hasExt = hasExtContent(w);
   const actions = `<div class="p-actions">${ptabs(key, hasExt)}${markBtn("w:" + w.word)}${cx == null ? "" : `<button class="p-close" data-close="vocab" data-key="${key}">收合</button>`}</div>`;
   const head = cx == null
-    ? `<div class="p-head"><div><div class="c-top"><span class="word">${w.word}</span>${posTags(w)}${statusTag(w)}</div>${kkTag(w)}<span class="zh">${w.zh}</span></div>${actions}</div>`
-    : `<div class="p-bar"><span class="p-name">${w.word}${kkTag(w)}</span>${actions}</div>`;
+    ? `<div class="p-head"><div><div class="c-top"><span class="word">${w.word}</span>${posTags(w)}${statusTag(w)}</div><div class="kk-row">${kkTag(w)}${sayBtn(w.word, "word")}</div><span class="zh">${w.zh}</span></div>${actions}</div>`
+    : `<div class="p-bar"><span class="p-name">${w.word}${kkTag(w)}${sayBtn(w.word, "word")}</span>${actions}</div>`;
   const body = hasExt && state.ptab[key] === "ext" ? vocabExt(w) : vocabRec(w);
   return `<div class="pnl vpanel${cx == null ? "" : " has-caret"}"${cx == null ? "" : ` style="--cx:${cx}%"`} data-panel="${key}">${head}${body}</div>`;
 }
@@ -2112,12 +2259,12 @@ function renderReadingArea(){
     return list.length;
   }
   const picks = state.reading.picks[r.id] || {};
-  const paras = r.en.map((p, i) => `<p>${p}</p>${state.reading.showZh && r.zh[i] ? `<p class="zhp">${r.zh[i]}</p>` : ""}`).join("");
+  const paras = r.en.map((p, i) => `<p data-pi="${i}">${sayBtn(p, "sent", ` data-pi="${i}"`)}${p}</p>${state.reading.showZh && r.zh[i] ? `<p class="zhp">${r.zh[i]}</p>` : ""}`).join("");
   const learned = r.words.filter(w => w.learned).map(w => {
     const v = findWord(w.w);
-    return `<li><button class="w" data-goword="${w.w}">${w.w}</button>${v ? kkTag(v) : ""}<span class="d">${v ? v.zh : ""}</span></li>`;
+    return `<li><button class="w" data-goword="${w.w}">${w.w}</button>${v ? kkTag(v) : ""}${sayBtn(w.w, "word")}<span class="d">${v ? v.zh : ""}</span></li>`;
   }).join("");
-  const fresh = r.words.filter(w => !w.learned).map(w => `<li><span class="w">${w.w}</span><span class="p">${w.pos || ""}</span><span class="d">${w.zh}</span></li>`).join("");
+  const fresh = r.words.filter(w => !w.learned).map(w => `<li><span class="w">${w.w}</span><span class="p">${w.pos || ""}</span>${sayBtn(w.w, "word")}<span class="d">${w.zh}</span></li>`).join("");
   area.innerHTML = `
     <button class="back" data-readback>‹ 返回閱讀列表</button>
     <div class="reader">
@@ -2126,7 +2273,11 @@ function renderReadingArea(){
           <div class="r-head"><span class="cat">${r.topic}・${r.kind}　${r.date}</span> ${EXT_TAG}<h2>${r.title}</h2></div>
           <div class="r-tools">
             <div class="legend"><span class="lg-b">已學單字</span><span class="lg-i">延伸單字</span><span class="lg-e">文法重點</span></div>
-            <button class="switch" data-readzh aria-pressed="${state.reading.showZh}"><i></i>顯示翻譯</button>
+            <div class="r-ctrl">
+              <button class="read-all say-only" data-readall="${r.id}"><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg><svg class="i-stop" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="currentColor"/></svg><span>朗讀全文</span></button>
+              ${accentSel("口音")}
+              <button class="switch" data-readzh aria-pressed="${state.reading.showZh}"><i></i>顯示翻譯</button>
+            </div>
           </div>
           <div class="article">${paras}</div>
           <div class="qs"><h3>理解測驗</h3>${r.questions.map((q, qi) => questionHtml("read", r.id, qi, q, picks[qi])).join("")}</div>
@@ -2330,6 +2481,7 @@ function render(){
   $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
 
   highlight($("#vocabList")); highlight($("#grammarList")); highlight($("#readingArea"));
+  Speech.accentUI(); Speech.sync();
 }
 function renderStats(){
   const weak = VOCAB.filter(w => w.status === "不熟").length;
@@ -2370,6 +2522,7 @@ function checkData(){
 
 /* ---------- 分頁與跳轉 ---------- */
 function setTab(t){
+  if (t !== state.tab) Speech.stop();
   state.tab = t; store.set("tab", t);
   $$(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
   $$(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + t));
@@ -2414,14 +2567,16 @@ document.addEventListener("click", e => {
   const T = sel => e.target.closest(sel);
   let el;
   if ((el = T(".vocab-scope .zh, .vpanel .ex-zh")) && state.hideZh) { e.stopPropagation(); el.classList.toggle("show"); return; }
+  if ((el = T("[data-say]"))) { Speech.onSay(el); return; }
+  if ((el = T("[data-readall]"))) { Speech.readAll(el.dataset.readall); return; }
   if ((el = T("[data-mark]"))) { const k = el.dataset.mark; setMark(k, !isMarked(k)); rerenderKeep(); return; }
   if ((el = T("[data-ptab]"))) { state.ptab[el.dataset.key] = el.dataset.ptab; rerenderKeep(); return; }
   if ((el = T("[data-close]"))) { openSet[el.dataset.close].delete(el.dataset.key); render(); return; }
   if ((el = T("[data-goword]"))) { goWord(el.dataset.goword); return; }
   if ((el = T("[data-gogram]"))) { goGrammar(el.dataset.gogram); return; }
   if ((el = T(".card[data-kind]"))) { toggleItem(el.dataset.kind, el.dataset.key, false); return; }
-  if ((el = T("[data-read]"))) { state.reading.open = el.dataset.read; render(); window.scrollTo({ top: 0 }); return; }
-  if ((el = T("[data-readback]"))) { state.reading.open = null; render(); return; }
+  if ((el = T("[data-read]"))) { Speech.stop(); state.reading.open = el.dataset.read; render(); window.scrollTo({ top: 0 }); return; }
+  if ((el = T("[data-readback]"))) { Speech.stop(); state.reading.open = null; render(); return; }
   if ((el = T("[data-readzh]"))) { state.reading.showZh = !state.reading.showZh; rerenderKeep(); return; }
   if ((el = T("[data-pick]"))) { const id = el.dataset.id; (state.reading.picks[id] = state.reading.picks[id] || {})[+el.dataset.qi] = +el.dataset.oi; rerenderKeep(); return; }
   if ((el = T("[data-qmode]"))) { startQuiz(el.dataset.qmode); return; }
@@ -2448,7 +2603,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   const card = e.target.closest && e.target.closest(".card[role=button]");
-  if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (card.dataset.kind) toggleItem(card.dataset.kind, card.dataset.key, true); else card.click(); return; }
+  if (card && e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (card.dataset.kind) toggleItem(card.dataset.kind, card.dataset.key, true); else card.click(); return; }
   if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); return; }
   if (e.key === "Escape") {
     if (document.activeElement === $("#q")) { $("#clear").click(); return; }
@@ -2456,6 +2611,10 @@ document.addEventListener("keydown", e => {
   }
 });
 $("#vocabSort").addEventListener("change", e => { state.sort = e.target.value; resetPaging(); render(); });
+document.addEventListener("change", e => {
+  if (!e.target.matches(".accent-sel")) return;
+  state.accent = e.target.value; store.set("accent", state.accent); Speech.stop(); Speech.accentUI();
+});
 
 let timer;
 $("#q").addEventListener("input", e => {
