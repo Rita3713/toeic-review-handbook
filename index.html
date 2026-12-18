@@ -645,13 +645,14 @@ const VOCAB = [
     day: 6, date: "2026-12-02", status: "新學", level: "800～900+",
     usage: ["pertinent to ＋ 名詞（與…相關的）"],
     examples: [
-      { en: "Although the consultant's report contained several <b>pertinent</b> findings, the committee decided to postpone its review until next quarter.", zh: "雖然顧問的報告中有幾項切題的發現，委員會仍決定延到下一季再審查。", src: "Day 7 週五複習" }
+      { en: "Although the consultant's report contained several <b>pertinent</b> findings, the committee decided to postpone its review until next quarter.", zh: "雖然顧問的報告中有幾項切題的發現，委員會仍決定延到下一季再審查。", src: "Day 7 週五複習" },
+      { en: "Please review the attached documents and forward any <b>pertinent</b> comments to the legal department.", zh: "請審閱附件文件，並將任何相關意見轉給法務部。", src: "考前暖身（12-18）" }
     ],
     confusables: [
       { w: "permanent", d: "adj. 永久的" },
       { w: "persistent", d: "adj. 持續的、堅持不懈的" }
     ],
-    history: ["Day 6 學習", "Day 7 複習題中再次出現"]
+    history: ["Day 6 學習", "Day 7 複習題中再次出現", "考前暖身（12-18）答對"]
   },
   {
     word: "allocate", pos: ["v."], zh: "分配、撥出（資源、預算）",
@@ -792,10 +793,11 @@ const VOCAB = [
     examples: [
       { en: "The main conference hall can <b>accommodate</b> up to 300 attendees.", zh: "主會議廳最多可容納 300 位與會者。", src: "Day 17" },
       { en: "We will do our best to <b>accommodate</b> any special dietary requirements, so please let us know in advance.", zh: "我們會盡量配合任何特殊飲食需求，請事先告知。", src: "Day 17" },
-      { en: "The delivery schedule was adjusted to <b>accommodate</b> the client's request for an earlier shipment.", zh: "為了配合客戶希望提早出貨的要求，交貨時程已做調整。", src: "Day 17" }
+      { en: "The delivery schedule was adjusted to <b>accommodate</b> the client's request for an earlier shipment.", zh: "為了配合客戶希望提早出貨的要求，交貨時程已做調整。", src: "Day 17" },
+      { en: "The hotel's ballroom can <b>accommodate</b> up to 250 guests for banquets and receptions.", zh: "飯店宴會廳舉辦宴會和招待會時，最多可容納 250 位賓客。", src: "考前暖身（12-18）" }
     ],
     confusables: [],
-    history: ["Day 17 學習"]
+    history: ["Day 17 學習", "考前暖身（12-18）答對"]
   }
 ];
 
@@ -1068,7 +1070,7 @@ const GRAMMAR = [
   },
   {
     id: "g-prep-conj",
-    title: "介系詞 vs 連接詞 vs 連接副詞（讓步：雖然／儘管）",
+    title: "介系詞 vs 連接詞 vs 連接副詞（讓步：雖然／儘管；原因：因為）",
     cat: "連接詞與介系詞",
     summary: "先看結構、再看意思：空格後是名詞片語 → Despite 類；是「主詞＋動詞」→ Although 類。",
     concept: "意思都是「雖然／儘管」，但後面能接的東西不同：<b>介系詞</b>接名詞片語或 V-ing，<b>連接詞</b>接子句，<b>連接副詞</b>不能直接連接名詞或子句。",
@@ -1077,7 +1079,9 @@ const GRAMMAR = [
       { f: "Despite／In spite of／Notwithstanding + 名詞片語／V-ing", m: "介系詞" },
       { f: "Despite／In spite of + the fact that + 子句", m: "the fact that… 整串是名詞片語 → 用介系詞" },
       { f: "Although／Even though／While + S + V", m: "連接詞，後面直接接子句" },
-      { f: "Nevertheless／However", m: "連接副詞，不能用來連接名詞或子句" }
+      { f: "Nevertheless／However", m: "連接副詞，不能用來連接名詞或子句" },
+      { f: "Due to + 名詞片語", m: "介系詞（原因：由於），不能接子句" },
+      { f: "Because + S + V", m: "連接詞（原因：因為），後面直接接子句" }
     ],
     steps: [
       "第 1 步：看空格後面到逗號前，有沒有「主詞 ＋ 動詞」？有 → 連接詞；只有名詞片語或 V-ing → 介系詞。",
@@ -1089,7 +1093,9 @@ const GRAMMAR = [
       { en: "<b>Although</b> the consultant's report contained several pertinent findings, the committee decided to postpone its review until next quarter.", zh: "雖然顧問的報告中有幾項切題的發現，委員會仍決定延到下一季再審查。", src: "Day 7 週五複習" },
       { en: "<b>Despite the fact that</b> the new billing system has been in operation for only two weeks, the number of customer complaints has already dropped significantly.", zh: "儘管新的帳務系統才上線兩週，客訴數量已經明顯下降。", src: "Day 10" },
       { en: "<b>Although</b> the hotel offered a complimentary shuttle service, most conference attendees chose to take taxis.", zh: "雖然飯店提供免費接駁服務，大多數與會者還是選擇搭計程車。", src: "Day 12 週五複習" },
-      { en: "<b>Despite receiving</b> several complaints from tenants, the property manager decided to keep the provision on late fees unchanged.", zh: "儘管收到幾位房客的投訴，物業經理仍決定維持滯納金條款不變。", src: "Day 12 週五複習" }
+      { en: "<b>Despite receiving</b> several complaints from tenants, the property manager decided to keep the provision on late fees unchanged.", zh: "儘管收到幾位房客的投訴，物業經理仍決定維持滯納金條款不變。", src: "Day 12 週五複習" },
+      { en: "<b>Despite</b> the heavy snowfall, the conference began on schedule.", zh: "儘管下了大雪，會議仍準時開始。", src: "考前暖身（12-18）" },
+      { en: "<b>Even though</b> the budget was approved last week, the project team has not yet received any funds.", zh: "雖然預算上週已經核准，專案團隊仍未收到任何款項。", src: "考前暖身（12-18）" }
     ],
     compare: {
       head: ["詞類", "例字", "後面接什麼"],
@@ -1097,19 +1103,22 @@ const GRAMMAR = [
         ["介系詞", "Despite、In spite of、Notwithstanding", "名詞片語、V-ing、the fact that + 子句"],
         ["連接詞", "Although、Even though、While", "子句（主詞 ＋ 動詞）"],
         ["連接詞（對比）", "Whereas", "子句；意思是「然而、相對地」，不是讓步"],
-        ["連接副詞", "Nevertheless、However", "不能直接接名詞或子句"]
+        ["連接副詞", "Nevertheless、However", "不能直接接名詞或子句"],
+        ["介系詞（原因）", "Due to", "名詞片語；意思是「由於」"],
+        ["連接詞（原因）", "Because", "子句（主詞 ＋ 動詞）"]
       ]
     },
     remind: [
       "共同問題是「只看意思，沒先看空格後面的結構」——先看結構、再看意思。",
       "不要記答案：Day 6 答案是 Notwithstanding，但 Day 7 複習空格後是子句，答案就變成 Although（反過來錯過一次）。",
       "the fact that 是陷阱：看起來後面有子句，其實整串是名詞片語（Day 10 選成 Whereas）。",
-      "Day 12 週五複習：Although + 子句、Despite + V-ing 兩題都答對。"
+      "Day 12 週五複習：Although + 子句、Despite + V-ing 兩題都答對。",
+      "考前暖身 Q5：空格後是子句（the budget was approved），卻選了 In spite of。In spite of 和 Due to 都是介系詞，只能接名詞片語；看到「主詞 ＋ 動詞」就先把介系詞排除，再從 Even though（連接詞）和 Nevertheless（副詞）中選。"
     ],
     practice: [
-      { t: "Day 6", r: "x" }, { t: "Day 7 複習", r: "x" }, { t: "Day 10", r: "x" }, { t: "Day 12 複習 ×2", r: "y" }
+      { t: "Day 6", r: "x" }, { t: "Day 7 複習", r: "x" }, { t: "Day 10", r: "x" }, { t: "Day 12 複習 ×2", r: "y" }, { t: "考前暖身 Q4", r: "y" }, { t: "考前暖身 Q5", r: "x" }
     ],
-    days: "Day 6、7、10、12"
+    days: "Day 6、7、10、12、考前暖身（12-18）"
   },
   {
     id: "g-future-perfect",
@@ -1137,6 +1146,20 @@ const GRAMMAR = [
 ];
 
 const UPDATES = [
+  {
+    date: "2026-12-18",
+    title: "補入考前暖身（12-18）",
+    range: "2026-12-18 考前暖身 10 題（收錄範圍不變，仍為 Day 1 – Day 17）",
+    addedVocab: 0, addedGrammar: 0,
+    notes: [
+      "處理上一筆的待補：考前暖身作答完成（8/10）。",
+      "文法：介系詞 vs 連接詞補 Q4（Despite ✅）、Q5（Even though，選成 In spite of ❌）的例句與練習紀錄；句型與比較表補上 Due to（介系詞）vs Because（連接詞）；新增 1 題測驗。",
+      "單字：accommodate（Q9）、pertinent（Q10）各補 1 個例句（皆答對）。"
+    ],
+    pending: [
+      "考前暖身 Q1（more efficiently：副詞修飾動詞 track，答錯選了 efficient）目前沒有對應的詞性單元，之後出現詞性題時一起補。"
+    ]
+  },
   {
     date: "2026-12-18",
     title: "補入 Day 16–17",
@@ -2037,6 +2060,7 @@ const QUIZ = [
   { id: "j-were-it", type: "judge", ref: "g-were-it-not-for", ext: false, q: "Were it not for your help, we would have missed the deadline.", options: ["正確", "錯誤"], answer: 1, explain: "主句 would have missed 是過去 → Had it not been for your help。" },
   { id: "j-once-signed", type: "judge", ref: "g-participle", ext: false, q: "Once signed, the agreement cannot be changed without written consent.", options: ["正確", "錯誤"], answer: 0, explain: "協議是被簽署 → signed，句子正確。" },
   { id: "j-commensurate", type: "judge", ref: "commensurate", ext: false, q: "The salary will be commensurate to your experience.", options: ["正確", "錯誤"], answer: 1, explain: "commensurate 固定搭配 with → commensurate with your experience。" },
+  { id: "g-even-though-clause", type: "grammar", ref: "g-prep-conj", ext: false, q: "_____ the shipment was sent by express mail, it arrived three days late.", options: ["In spite of", "Due to", "Even though", "Nevertheless"], answer: 2, explain: "空格後是子句（the shipment was sent）→ 連接詞 Even though。In spite of、Due to 是介系詞，只能接名詞片語；Nevertheless 是副詞。" },
   { id: "j-although", type: "judge", ref: "g-prep-conj", ext: false, q: "Although the delay, the project was completed on budget.", options: ["正確", "錯誤"], answer: 1, explain: "although 要接子句 → Despite the delay／Although there was a delay。" },
   { id: "c-stipulate", type: "colloc", ref: "stipulate", ext: false, q: "The lease stipulates that the tenant _____ the landlord 60 days before moving out.", options: ["notifies", "notify", "will notify", "notified"], answer: 1, explain: "stipulate that + S + 原形（假設語氣），主詞是第三人稱單數也用原形 notify。" },
   { id: "c-itinerary", type: "colloc", ref: "itinerary", ext: true, q: "The travel agent e-mailed a detailed _____ listing all flights and hotel reservations.", options: ["agenda", "itinerary", "minutes", "invoice"], answer: 1, explain: "列出班機和飯店的是 itinerary（行程表）；agenda 是會議議程、minutes 是會議紀錄、invoice 是發票。" },
