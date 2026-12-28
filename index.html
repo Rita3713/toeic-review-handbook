@@ -575,8 +575,8 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 
 const META = {
   title: "英文學習總複習手冊",
-  coverage: "Day 1 – Day 17（2026-11-26 ～ 2026-12-18）",
-  lastUpdated: "2026-12-18"
+  coverage: "Day 1 – Day 21（2026-11-26 ～ 2026-12-24）",
+  lastUpdated: "2026-12-24"
 };
 
 const VOCAB = [
@@ -661,9 +661,10 @@ const VOCAB = [
     examples: [],
     confusables: [
       { w: "locate", d: "v. 找出…的位置；設置於" },
-      { w: "relocate", d: "v. 搬遷、調動" }
+      { w: "relocate", d: "v. 搬遷、調動" },
+      { w: "consolidate", d: "v. 合併、整合（把多個併成一個 into…；Day 21 複習 consolidate 題誤選了 allocated）" }
     ],
-    history: ["Day 7 學習"]
+    history: ["Day 7 學習", "Day 21 複習：consolidate 題誤選 allocated"]
   },
   {
     word: "provision", pos: ["n."], zh: "（合約）條款、規定；提供、供應；預先準備",
@@ -742,20 +743,22 @@ const VOCAB = [
   },
   {
     word: "stipulate", pos: ["v."], zh: "（合約、法規）明文規定、要求",
-    day: 14, date: "2026-12-15", status: "不熟", level: "800～900+",
+    day: 14, date: "2026-12-15", status: "已複習", level: "800～900+",
     usage: ["stipulate that + S + 原形（假設語氣，that 子句的動詞用原形）", "合約情境；Part 7 同義字 ＝ specify／require"],
     examples: [
       { en: "The contract <b>stipulates</b> that all deliveries must be made within 30 days of the order date.", zh: "合約規定，所有貨品須在訂購日起 30 天內交付。", src: "Day 14" },
       { en: "As <b>stipulated</b> in the lease agreement, tenants are responsible for all routine maintenance costs.", zh: "依租賃合約的規定，房客須負擔所有例行維修費用。", src: "Day 14" },
       { en: "The client <b>stipulated</b> that the final report be submitted in both English and Japanese.", zh: "客戶要求最終報告須以英文和日文兩種版本提交。", src: "Day 14" },
-      { en: "The lease agreement <b>stipulates</b> that tenants must give 60 days' notice before moving out.", zh: "租賃合約規定，房客搬離前須提前 60 天通知。", src: "Day 17 週五複習" }
+      { en: "The lease agreement <b>stipulates</b> that tenants must give 60 days' notice before moving out.", zh: "租賃合約規定，房客搬離前須提前 60 天通知。", src: "Day 17 週五複習" },
+      { en: "The service agreement <b>stipulates</b> that all remittances be made in U.S. dollars unless otherwise agreed in writing.", zh: "服務合約規定，除非另有書面約定，所有匯款一律以美元支付。", src: "Day 21 週複習" }
     ],
     confusables: [
       { w: "stimulate", d: "v. 刺激、激發（拼字相近；Day 17 複習曾選錯）" },
       { w: "speculate", d: "v. 推測；投機" },
-      { w: "substitute", d: "v. 代替、取代" }
+      { w: "substitute", d: "v. 代替、取代" },
+      { w: "simulate", d: "v. 模擬（Day 21 複習的干擾選項）" }
     ],
-    history: ["Day 14 學習", "Day 17 複習 ❌ 選成 stimulates"]
+    history: ["Day 14 學習", "Day 17 複習 ❌ 選成 stimulates", "Day 21 複習 ✅（沒被 stimulates 騙）"]
   },
   {
     word: "prospective", pos: ["adj."], zh: "潛在的、預期的、未來的（prospective clients）",
@@ -798,6 +801,72 @@ const VOCAB = [
     ],
     confusables: [],
     history: ["Day 17 學習", "考前暖身（12-18）答對"]
+  },
+  {
+    word: "remittance", pos: ["n."], zh: "匯款、匯出的款項",
+    day: 18, date: "2026-12-21", status: "新學", level: "800～900+",
+    usage: ["Part 7 發票、付款通知常見", "remittance advice（匯款通知單）"],
+    examples: [
+      { en: "Please include the invoice number with your <b>remittance</b> to ensure that your payment is processed promptly.", zh: "匯款時請附上發票號碼，以確保您的款項能及時處理。", src: "Day 18" },
+      { en: "A 2 percent discount will be applied if <b>remittance</b> is received within ten days of the invoice date.", zh: "若在發票日起 10 天內收到匯款，將給予 2% 折扣。", src: "Day 18" },
+      { en: "The finance department sends a <b>remittance</b> advice to each supplier once the payment has been processed.", zh: "款項處理完成後，財務部會寄送匯款通知單給每一家供應商。", src: "Day 18" },
+      { en: "The service agreement stipulates that all <b>remittances</b> be made in U.S. dollars unless otherwise agreed in writing.", zh: "服務合約規定，除非另有書面約定，所有匯款一律以美元支付。", src: "Day 21 週複習" }
+    ],
+    confusables: [
+      { w: "reimbursement", d: "n. 報銷、償還（Day 5；把代墊的費用還給對方）" },
+      { w: "remit ↔ submit／permit", d: "remit v. 匯款；submit v. 提交；permit v. 允許" }
+    ],
+    history: ["Day 18 學習", "Day 21 複習題中再次出現"]
+  },
+  {
+    word: "preliminary", pos: ["adj."], zh: "初步的、預備的",
+    day: 19, date: "2026-12-22", status: "新學", level: "700～800",
+    usage: ["preliminary results／estimates／interview", "Part 7 同義字 ＝ initial"],
+    examples: [
+      { en: "The <b>preliminary</b> results of the customer survey will be presented at Thursday's meeting.", zh: "客戶問卷調查的初步結果將在星期四的會議上報告。", src: "Day 19" },
+      { en: "<b>Preliminary</b> estimates suggest that the office renovation will cost approximately $50,000.", zh: "初步估算顯示，辦公室翻修費用大約為 5 萬美元。", src: "Day 19" },
+      { en: "Following a <b>preliminary</b> interview by phone, selected candidates will be invited to our headquarters.", zh: "電話初步面試之後，入選的應徵者將受邀前往我們的總部。", src: "Day 19" },
+      { en: "According to the <b>preliminary</b> restructuring plan, the two sales divisions will be consolidated into a single unit to reduce administrative costs.", zh: "根據初步的重組計畫，兩個業務部門將合併為單一單位，以降低行政成本。", src: "Day 21 週複習" }
+    ],
+    confusables: [
+      { w: "tentative", d: "adj. 暫定的、尚未確定的（tentatively 是 Day 3 單字）" },
+      { w: "previous", d: "adj. 先前的" },
+      { w: "premature", d: "adj. 過早的、時機未到的" }
+    ],
+    history: ["Day 19 學習", "Day 21 複習題中再次出現"]
+  },
+  {
+    word: "consolidate", pos: ["v."], zh: "合併、整合；鞏固（地位）",
+    day: 20, date: "2026-12-23", status: "不熟", level: "800～900+",
+    usage: ["consolidate A (and B) into + 一個單位（多個併成一個）", "consolidate one's position（鞏固地位）", "Part 7 同義字 ＝ combine"],
+    examples: [
+      { en: "The company plans to <b>consolidate</b> its three regional warehouses into a single distribution center next year.", zh: "公司計劃明年將三個區域倉庫合併為一個物流中心。", src: "Day 20" },
+      { en: "Please <b>consolidate</b> all of the survey feedback into one report before Friday's meeting.", zh: "請在星期五的會議之前，將所有問卷意見彙整成一份報告。", src: "Day 20" },
+      { en: "The acquisition will help the firm <b>consolidate</b> its position as the market leader in online payments.", zh: "這項收購將有助於該公司鞏固其在線上支付市場的領導地位。", src: "Day 20" },
+      { en: "According to the preliminary restructuring plan, the two sales divisions will be <b>consolidated</b> into a single unit to reduce administrative costs.", zh: "根據初步的重組計畫，兩個業務部門將合併為單一單位，以降低行政成本。", src: "Day 21 週複習" }
+    ],
+    confusables: [
+      { w: "combine", d: "v. 結合（一般用語）" },
+      { w: "integrate", d: "v. 整合（使成為一體運作）" },
+      { w: "merge", d: "v. 合併（多用於公司、部門）" },
+      { w: "allocate", d: "v. 分配（資源 to／for；Day 21 複習曾選錯）" }
+    ],
+    history: ["Day 20 學習", "Day 21 複習 ❌ 選成 allocated"]
+  },
+  {
+    word: "subsequently", pos: ["adv."], zh: "隨後、後來",
+    day: 21, date: "2026-12-24", status: "新學", level: "700～800",
+    usage: ["表示時間先後：… and (was) subsequently + p.p.（後來被…）", "被動時放在 be 和 p.p. 中間（was subsequently reported）"],
+    examples: [
+      { en: "Ms. Chen joined the firm as an analyst and was <b>subsequently</b> promoted to regional manager.", zh: "陳女士以分析師的身分加入公司，後來升任區域經理。", src: "Day 21" },
+      { en: "The error was identified during the audit and <b>subsequently</b> corrected by the accounting team.", zh: "這項錯誤在稽核時被發現，隨後由會計團隊更正。", src: "Day 21" },
+      { en: "The product launch was postponed and <b>subsequently</b> canceled due to a lack of funding.", zh: "產品上市先是延期，後來因資金不足而取消。", src: "Day 21" },
+      { en: "The problem was <b>subsequently</b> reported to the facilities team.", zh: "這個問題隨後已通報設施組。", src: "Day 21 週複習（Part 6）" }
+    ],
+    confusables: [
+      { w: "consequently", d: "adv. 因此、結果（表因果，不是時間先後）" }
+    ],
+    history: ["Day 21 學習", "Day 21 週複習 Part 6 短文中再次出現"]
   }
 ];
 
@@ -968,7 +1037,8 @@ const GRAMMAR = [
       "第 3 步：再判斷主被動：流程是「被修訂」→ be revised。"
     ],
     examples: [
-      { en: "The auditors <b>recommended</b> that the company's expense reporting procedures <b>be revised</b> before the end of the fiscal year.", zh: "稽核人員建議公司在會計年度結束前修訂費用申報流程。", src: "Day 17" }
+      { en: "The auditors <b>recommended</b> that the company's expense reporting procedures <b>be revised</b> before the end of the fiscal year.", zh: "稽核人員建議公司在會計年度結束前修訂費用申報流程。", src: "Day 17" },
+      { en: "The service agreement <b>stipulates</b> that all remittances <b>be made</b> in U.S. dollars unless otherwise agreed in writing.", zh: "服務合約規定，除非另有書面約定，所有匯款一律以美元支付。", src: "Day 21 週複習" }
     ],
     compare: {
       head: ["比較", "要求／建議（假設語氣）", "陳述事實（直說法）"],
@@ -981,10 +1051,11 @@ const GRAMMAR = [
     remind: [
       "Day 17 第一次考就答對（be revised）。",
       "其他選項：are revised 是直說法；will revise 時態和語態都錯（流程不會自己修訂）；revising 不是動詞，不能當子句的主要動詞。",
-      "和 Day 14 stipulate 的用法相同：stipulate that + S + 原形（The client stipulated that the final report be submitted…）。"
+      "和 Day 14 stipulate 的用法相同：stipulate that + S + 原形（The client stipulated that the final report be submitted…）。",
+      "Day 21 週複習 Q1 的句子也是這個句型：stipulates that all remittances be made（那題考的是單字 stipulate，答對）。"
     ],
     practice: [ { t: "Day 17", r: "y" } ],
-    days: "Day 17"
+    days: "Day 17、21"
   },
   {
     id: "g-of-which",
@@ -1081,7 +1152,9 @@ const GRAMMAR = [
       { f: "Although／Even though／While + S + V", m: "連接詞，後面直接接子句" },
       { f: "Nevertheless／However", m: "連接副詞，不能用來連接名詞或子句" },
       { f: "Due to + 名詞片語", m: "介系詞（原因：由於），不能接子句" },
-      { f: "Because + S + V", m: "連接詞（原因：因為），後面直接接子句" }
+      { f: "Because + S + V", m: "連接詞（原因：因為），後面直接接子句" },
+      { f: "Now that + S + V", m: "連接詞（既然、由於現在…），表原因，不是讓步" },
+      { f: "Regardless of + 名詞片語", m: "介系詞（不論…），不能接子句" }
     ],
     steps: [
       "第 1 步：看空格後面到逗號前，有沒有「主詞 ＋ 動詞」？有 → 連接詞；只有名詞片語或 V-ing → 介系詞。",
@@ -1095,7 +1168,8 @@ const GRAMMAR = [
       { en: "<b>Although</b> the hotel offered a complimentary shuttle service, most conference attendees chose to take taxis.", zh: "雖然飯店提供免費接駁服務，大多數與會者還是選擇搭計程車。", src: "Day 12 週五複習" },
       { en: "<b>Despite receiving</b> several complaints from tenants, the property manager decided to keep the provision on late fees unchanged.", zh: "儘管收到幾位房客的投訴，物業經理仍決定維持滯納金條款不變。", src: "Day 12 週五複習" },
       { en: "<b>Despite</b> the heavy snowfall, the conference began on schedule.", zh: "儘管下了大雪，會議仍準時開始。", src: "考前暖身（12-18）" },
-      { en: "<b>Even though</b> the budget was approved last week, the project team has not yet received any funds.", zh: "雖然預算上週已經核准，專案團隊仍未收到任何款項。", src: "考前暖身（12-18）" }
+      { en: "<b>Even though</b> the budget was approved last week, the project team has not yet received any funds.", zh: "雖然預算上週已經核准，專案團隊仍未收到任何款項。", src: "考前暖身（12-18）" },
+      { en: "<b>Even though</b> the new invoicing system was introduced only last month, it has already reduced billing errors by nearly 40 percent.", zh: "雖然新的開票系統上個月才導入，卻已經讓帳務錯誤減少了將近 40%。", src: "Day 18" }
     ],
     compare: {
       head: ["詞類", "例字", "後面接什麼"],
@@ -1113,12 +1187,13 @@ const GRAMMAR = [
       "不要記答案：Day 6 答案是 Notwithstanding，但 Day 7 複習空格後是子句，答案就變成 Although（反過來錯過一次）。",
       "the fact that 是陷阱：看起來後面有子句，其實整串是名詞片語（Day 10 選成 Whereas）。",
       "Day 12 週五複習：Although + 子句、Despite + V-ing 兩題都答對。",
-      "考前暖身 Q5：空格後是子句（the budget was approved），卻選了 In spite of。In spite of 和 Due to 都是介系詞，只能接名詞片語；看到「主詞 ＋ 動詞」就先把介系詞排除，再從 Even though（連接詞）和 Nevertheless（副詞）中選。"
+      "考前暖身 Q5：空格後是子句（the budget was approved），卻選了 In spite of。In spite of 和 Due to 都是介系詞，只能接名詞片語；看到「主詞 ＋ 動詞」就先把介系詞排除，再從 Even though（連接詞）和 Nevertheless（副詞）中選。",
+      "Day 18 答對：先看出空格後是子句，刪掉 In spite of／Regardless of（介系詞），再用句意（only last month 卻 already 減少錯誤 → 讓步）排除 Now that（既然）。之前錯過 4 次，這次「先看結構、再看意思」的步驟完整做對。"
     ],
     practice: [
-      { t: "Day 6", r: "x" }, { t: "Day 7 複習", r: "x" }, { t: "Day 10", r: "x" }, { t: "Day 12 複習 ×2", r: "y" }, { t: "考前暖身 Q4", r: "y" }, { t: "考前暖身 Q5", r: "x" }
+      { t: "Day 6", r: "x" }, { t: "Day 7 複習", r: "x" }, { t: "Day 10", r: "x" }, { t: "Day 12 複習 ×2", r: "y" }, { t: "考前暖身 Q4", r: "y" }, { t: "考前暖身 Q5", r: "x" }, { t: "Day 18", r: "y" }
     ],
-    days: "Day 6、7、10、12、考前暖身（12-18）"
+    days: "Day 6、7、10、12、考前暖身（12-18）、Day 18"
   },
   {
     id: "g-future-perfect",
@@ -1142,10 +1217,165 @@ const GRAMMAR = [
     ],
     practice: [ { t: "Day 7", r: "y" } ],
     days: "Day 7"
+  },
+  {
+    id: "g-word-form",
+    title: "詞性判斷：副詞修飾動詞 vs 連綴動詞接形容詞",
+    cat: "詞性",
+    summary: "先找空格修飾的對象：修飾動作（respond、track）→ 副詞；描述主詞（become、remain、seem 後面）→ 形容詞；more 不能決定詞性。",
+    concept: "四個選項是同一個字根的不同詞性時，要看空格在句子裡的<b>功能</b>：修飾動詞的用<b>副詞</b>；接在 be／become／remain／seem 等<b>連綴動詞</b>後面、描述主詞狀態的用<b>形容詞</b>；所有格或冠詞後面、當主詞或受詞的用<b>名詞</b>。",
+    when: "Part 5 最常見的題型之一。空格前有 more／far more／noticeably more 時特別容易誤判，比較級本身不影響詞性。",
+    patterns: [
+      { f: "一般動詞 (+ 受詞) + (far) more + 副詞 (+ than…)", m: "修飾動作（respond … far more consistently）" },
+      { f: "be／become／remain／seem + (副詞) + more + 形容詞", m: "連綴動詞後面描述主詞（have become noticeably more cautious）" },
+      { f: "所有格 + 名詞", m: "Ms. Tanaka's contribution（所有格後要接名詞）" },
+      { f: "a + 形容詞 + 名詞", m: "a personalized cover letter（修飾名詞用形容詞）" }
+    ],
+    steps: [
+      "第 1 步：找空格修飾的是誰。往前找動詞，不要只看緊鄰的字（Day 19 空格前緊鄰的是名詞 complaints，但修飾的是動詞 respond）。",
+      "第 2 步：前面的動詞是一般動詞（respond、track）→ 副詞；是連綴動詞（be、become、remain、seem）→ 形容詞。",
+      "第 3 步：more／far more／noticeably more 只是比較級，不決定詞性。"
+    ],
+    examples: [
+      { en: "The new software allows employees to track their expenses more <b>efficiently</b>.", zh: "新軟體讓員工能更有效率地追蹤自己的開支。", src: "考前暖身（12-18）" },
+      { en: "Ms. Tanaka's <b>contribution</b> to the marketing team has significantly improved its performance.", zh: "田中小姐對行銷團隊的貢獻大幅提升了團隊的績效。", src: "考前暖身（12-18）" },
+      { en: "All applicants must submit a <b>personalized</b> cover letter along with their résumé.", zh: "所有應徵者都必須連同履歷提交一封量身撰寫的求職信。", src: "考前暖身（12-18）" },
+      { en: "The revised guidelines have enabled our service representatives to respond to customer complaints far more <b>consistently</b> than they did in the past.", zh: "修訂後的指引讓我們的客服人員處理客訴時，比過去一致得多。", src: "Day 19" },
+      { en: "In recent years, consumers have become noticeably more <b>cautious</b> about sharing their personal information online.", zh: "近年來，消費者在網路上分享個人資料時明顯變得更加謹慎。", src: "Day 21 週複習" }
+    ],
+    compare: {
+      head: ["比較", "一般動詞 → 副詞", "連綴動詞 → 形容詞"],
+      rows: [
+        ["例子", "respond far more <b>consistently</b>", "have become more <b>cautious</b>"],
+        ["空格在描述", "動作怎麼做", "主詞的狀態"],
+        ["常見動詞", "respond、track、work、perform、handle", "be、become、remain、seem、appear"]
+      ]
+    },
+    remind: [
+      "考前暖身 Q1：看到 more 就配形容詞 efficient（錯），其實修飾的是動詞 track → efficiently。",
+      "Day 19 答對：空格前緊鄰名詞 complaints 是陷阱，修飾的是動詞 respond → consistently。",
+      "Day 21 週複習 Q3 反過來錯：become 是連綴動詞，該選 cautious 卻選了 cautiously。more 不能決定詞性，要看前面的動詞。"
+    ],
+    practice: [
+      { t: "考前暖身 Q1", r: "x" }, { t: "考前暖身 Q2", r: "y" }, { t: "考前暖身 Q3", r: "y" }, { t: "Day 19", r: "y" }, { t: "Day 21 複習", r: "x" }
+    ],
+    days: "考前暖身（12-18）、Day 19、21"
+  },
+  {
+    id: "g-those-who",
+    title: "代名詞：Those who + 複數動詞",
+    cat: "代名詞",
+    summary: "Those who ＝ the people who（複數），who 子句和主要動詞都用複數；Anyone 是單數，Whoever 本身已含關係代名詞，不能再接 who。",
+    concept: "<b>those</b> 可以當「那些人」，後面接 who 子句說明是哪些人。those 是複數，所以 who 子句的動詞和句子的主要動詞都要用<b>複數</b>。",
+    when: "公告、通知中指「符合某條件的人」：Those who have not yet… are asked to…。Part 5 選項常混合 Those／Anyone／Whoever／They。",
+    patterns: [
+      { f: "Those who + 複數動詞…, + 複數動詞", m: "those ＝ the people（Day 20：Those who have… are asked…）" },
+      { f: "Anyone who + 單數動詞", m: "anyone 是單數 → has／is" },
+      { f: "Whoever + 動詞", m: "whoever ＝ anyone who，本身已含關係代名詞，後面不能再加 who" }
+    ],
+    steps: [
+      "第 1 步：看 who 子句的動詞（have）和主要動詞（are）→ 都是複數 → 主詞要是複數。",
+      "第 2 步：排除 Anyone（單數）、Whoever（後面不能再接 who）、They（不接 who 子句）。"
+    ],
+    examples: [
+      { en: "<b>Those who</b> have not yet completed the mandatory security training <b>are</b> asked to contact the human resources department by Friday.", zh: "尚未完成必修資安訓練的人，請於星期五前與人資部聯繫。", src: "Day 20" },
+      { en: "<b>Those who</b> are scheduled to work that day should use the north entrance.", zh: "當天排班的人員請走北側入口。", src: "Day 21 週複習（Part 6）" }
+    ],
+    compare: {
+      head: ["寫法", "單複數", "例子"],
+      rows: [
+        ["Those who", "複數", "Those who <b>have</b> questions <b>are</b>…"],
+        ["Anyone who", "單數", "Anyone who <b>has</b> questions <b>is</b>…"],
+        ["Whoever", "單數（＝ anyone who）", "Whoever <b>has</b> questions <b>is</b>…（不加 who）"]
+      ]
+    },
+    remind: [
+      "Day 20 第一次考就答對。",
+      "其他選項：Anyone 是單數，要配 has／is；Whoever 本身已含關係代名詞，不能再接 who；They 後面不接 who 子句。"
+    ],
+    practice: [ { t: "Day 20", r: "y" } ],
+    days: "Day 20、21"
+  },
+  {
+    id: "g-reduced-relative",
+    title: "過去分詞後位修飾名詞（省略 that + be）",
+    cat: "分詞",
+    summary: "名詞 + p.p. ＝ 名詞 + that was／were p.p.；句子已經有主要動詞時，空格不能再放動詞。",
+    concept: "關係子句「that ＋ be ＋ p.p.」可以省略 that 和 be，只留<b>過去分詞</b>放在名詞後面修飾：the measures approved at the meeting ＝ the measures that were approved at the meeting。名詞是「被做」的一方用 p.p.，「主動做」的一方用 V-ing。",
+    when: "主詞很長、後面接修飾語再接主要動詞的句子。Part 5 選項常混合 were p.p.／have p.p.／V-ing／p.p.。",
+    patterns: [
+      { f: "名詞 + p.p. + 修飾語 + 主要動詞", m: "measures approved at… are expected（＝ measures that were approved）" },
+      { f: "名詞 + V-ing + … + 主要動詞", m: "名詞主動做（employees attending the meeting）" }
+    ],
+    steps: [
+      "第 1 步：找句子的主要動詞（are expected）。已經有了 → 空格不能再放完整動詞（were approved／have approved）。",
+      "第 2 步：問名詞和動作的關係：措施是「被核准」→ p.p. approved；主動做 → V-ing。"
+    ],
+    examples: [
+      { en: "The cost-saving measures <b>approved</b> at last month's board meeting are expected to take effect in the first quarter.", zh: "上個月董事會核准的節省成本措施，預計將在第一季生效。", src: "Day 21" }
+    ],
+    compare: {
+      head: ["比較", "過去分詞 p.p.（被動）", "現在分詞 V-ing（主動）"],
+      rows: [
+        ["例子", "the measures <b>approved</b> at the meeting", "the employees <b>attending</b> the meeting"],
+        ["還原", "the measures that were approved", "the employees who are attending"]
+      ]
+    },
+    remind: [
+      "Day 21 第一次考就答對。",
+      "其他選項：were approved／have approved 是完整動詞，句子已經有 are expected，不能有兩個主要動詞；approving 是主動，措施不會自己核准。"
+    ],
+    practice: [ { t: "Day 21", r: "y" } ],
+    days: "Day 21"
+  },
+  {
+    id: "g-conj-adverb",
+    title: "連接副詞：看前後句的邏輯關係（Part 6）",
+    cat: "連接詞與介系詞",
+    summary: "連接副詞放句首加逗號，銜接兩個完整的句子；先判斷前後句是因果、轉折、舉例還是對比。",
+    concept: "As a result、Therefore、However、For example、In contrast 等<b>連接副詞</b>，用來表示前一句和後一句的邏輯關係。它們是副詞，不能像連接詞一樣把兩個子句接成一句，通常放在新句子開頭並加逗號。",
+    when: "Part 6 短文填空最常考：只看空格那一句選不出來，一定要讀前一句。",
+    patterns: [
+      { f: "句子。 As a result／Therefore／Consequently, 句子。", m: "因果（前因 → 後果）" },
+      { f: "句子。 However／Nevertheless, 句子。", m: "轉折、讓步" },
+      { f: "句子。 For example／For instance, 句子。", m: "舉例" },
+      { f: "句子。 In contrast／On the other hand, 句子。", m: "對比" },
+      { f: "句子。 In addition／Moreover, 句子。", m: "補充" }
+    ],
+    steps: [
+      "第 1 步：讀空格前一句和後一句。",
+      "第 2 步：判斷關係：安全檢查發現逃生口被擋（原因）→ 本週六移走貨架（結果）→ As a result。"
+    ],
+    examples: [
+      { en: "During last week's safety inspection, several emergency exits were found to be partially blocked. The problem was subsequently reported to the facilities team. <b>As a result</b>, all storage shelves near the exits will be moved this Saturday.", zh: "上週安全檢查時，發現有幾個緊急出口被部分堵住。這個問題隨後已通報設施組。因此，出口附近的所有儲物架將於本週六移走。", src: "Day 21 週複習（Part 6）" }
+    ],
+    compare: null,
+    remind: [
+      "Day 21 週複習 Q4 答對（As a result）。",
+      "其他選項：Nevertheless 是轉折、For example 是舉例、In contrast 是對比，都不符合「前因後果」。",
+      "subsequently（後來，時間）和 consequently（因此，因果）拼字相近，意思不同。"
+    ],
+    practice: [ { t: "Day 21 複習", r: "y" } ],
+    days: "Day 21"
   }
 ];
 
 const UPDATES = [
+  {
+    date: "2026-12-24",
+    title: "補入 Day 18–21",
+    range: "Day 18 – Day 21（2026-12-21 ～ 2026-12-24）",
+    addedVocab: 4, addedGrammar: 4,
+    notes: [
+      "新單字：remittance、preliminary、subsequently（新學）、consolidate（Day 21 複習選成 allocated → 不熟）；例句取自紀錄的「單字例句」區與 Day 21 週複習題目。",
+      "既有單字：stipulate 重測答對 → 改為已複習，補例句與易混淆字 simulate；allocate 補易混淆字 consolidate 與複習紀錄。",
+      "文法：介系詞 vs 連接詞補 Day 18（Even though，答對）與 Now that／Regardless of；要求動詞補 Day 21 複習的 stipulates that … be made 例句；新增「詞性判斷」（考前暖身 Q1～Q3、Day 19、Day 21 複習 Q3）、「代名詞 Those who」（Day 20）、「過去分詞後位修飾」（Day 21）、「連接副詞（Part 6）」（Day 21 複習 Q4）四個單元。",
+      "處理上一筆的待補：考前暖身 Q1（more efficiently）已收進新的詞性判斷單元。",
+      "延伸學習：四個新字補 KK 音標、搭配詞與例句；四個新文法單元補延伸內容；新增 1 篇閱讀（付款流程調整公告）、6 題測驗。",
+      "12-25 Rita 休假，本週更新提前到週四（12-24）執行。"
+    ],
+    pending: []
+  },
   {
     date: "2026-12-18",
     title: "補入考前暖身（12-18）",
@@ -1446,6 +1676,50 @@ const EXT_VOCAB = {
       { en: "Guests attending the conference will be <b>accommodated</b> at the Harbor View Hotel.", zh: "參加會議的來賓將安排住在 Harbor View 飯店。" },
       { en: "The staff at the front desk were extremely <b>accommodating</b> when we needed to change our room.", zh: "我們需要換房時，櫃檯人員非常樂意配合。" }
     ]
+  },
+  "remittance": {
+    kk: "rɪˋmɪtṇs",
+    collocations: ["make a remittance", "remittance advice（匯款通知單）", "upon receipt of remittance（收到匯款後）", "remit payment / the balance"],
+    synonyms: ["payment", "transfer（轉帳）"],
+    family: [["remit", "v.", "匯款、匯寄"], ["remittance", "n.", "匯款、匯出的款項"]],
+    usage: ["remittance 是「匯出去的款項」；reimbursement 是「把代墊的費用還給對方」，方向不同。", "Part 7 發票常見：Please remit payment within 30 days.（remit ＝ send money）"],
+    examples: [
+      { en: "Kindly <b>remit</b> the outstanding balance of $1,250 by the end of this month.", zh: "請於本月底前匯付未結餘額 1,250 美元。" },
+      { en: "Your <b>remittance</b> has been received, and your account is now fully paid.", zh: "我們已收到您的匯款，您的帳戶現已全額結清。" }
+    ]
+  },
+  "preliminary": {
+    kk: "prɪˋlɪməˏnɛrɪ",
+    collocations: ["preliminary results / findings / estimates", "a preliminary interview / round", "a preliminary draft / plan", "preliminary to + 名詞（在…之前的）"],
+    synonyms: ["initial", "early", "introductory"],
+    antonyms: ["final"],
+    usage: ["Part 7 同義字題：preliminary ≈ initial。", "tentative 是「暫定、可能變更」；preliminary 是「正式之前的初步階段」；premature 是「太早、時機不成熟」。"],
+    examples: [
+      { en: "The <b>preliminary</b> findings will be reviewed before the final report is released.", zh: "最終報告發布前，會先審查初步調查結果。" },
+      { en: "It would be <b>premature</b> to announce the merger before the contracts are signed.", zh: "在合約簽署前就宣布合併，時機還太早。" }
+    ]
+  },
+  "consolidate": {
+    kk: "kənˋsɑləˏdet",
+    collocations: ["consolidate A into B", "consolidate operations / offices / warehouses", "consolidate debts / accounts", "consolidate one's position / lead", "consolidated financial statements（合併財務報表）"],
+    synonyms: ["combine", "merge", "unify", "strengthen（鞏固）"],
+    family: [["consolidate", "v.", "合併；鞏固"], ["consolidation", "n.", "合併、整併"], ["consolidated", "adj.", "合併的"]],
+    usage: ["consolidate 強調「把多個分散的東西併成一個」（into a single…）；allocate 是「把資源分給 to／for」，方向相反。", "merge 多用在公司、部門合併；integrate 強調整合成一體運作；combine 是一般用語。"],
+    examples: [
+      { en: "The two departments will be <b>consolidated</b> to eliminate overlapping functions.", zh: "兩個部門將整併，以消除重疊的職能。" },
+      { en: "The <b>consolidation</b> of our suppliers has reduced purchasing costs by 15 percent.", zh: "整併供應商之後，我們的採購成本降低了 15%。" }
+    ]
+  },
+  "subsequently": {
+    kk: "ˋsʌbsɪˏkwɛntlɪ",
+    collocations: ["be subsequently + p.p.", "subsequently approved / revised / canceled", "subsequent to + 名詞（在…之後）"],
+    synonyms: ["later", "afterward(s)", "thereafter"],
+    family: [["subsequent", "adj.", "隨後的、後來的"], ["subsequently", "adv.", "隨後、後來"]],
+    usage: ["subsequently 表示時間先後（後來）；consequently 表示因果（因此），拼字相近要分清楚。", "subsequent to ＝ after（正式用法）。"],
+    examples: [
+      { en: "<b>Subsequent to</b> the merger, several senior managers left the company.", zh: "合併之後，有幾位高階主管離開了公司。" },
+      { en: "Sales dropped sharply in March; <b>consequently</b>, the bonus pool was reduced.", zh: "三月銷售大幅下滑，因此獎金總額被縮減。" }
+    ]
   }
 };
 
@@ -1566,6 +1840,58 @@ const EXT_GRAMMAR = {
     examples: [
       { en: "<b>By the end of this year</b>, the company <b>will have opened</b> 15 new branches across Asia.", zh: "到今年底，公司將已在亞洲各地開設 15 家新分店。", note: "By + 未來時間 → will have p.p.。" },
       { en: "<b>By the time</b> you receive this letter, your order <b>will have been shipped</b>.", zh: "當您收到這封信時，您的訂單將已寄出。", note: "被動版 will have been p.p.（訂單被寄出）。" }
+    ]
+  },
+  "g-word-form": {
+    situations: ["Part 5 最常見的題型之一：四個選項是同一個字根的名詞、形容詞、副詞、動詞。"],
+    toeic: ["先看空格位置：所有格／冠詞 + ___ + 介系詞 → 名詞；冠詞 + ___ + 名詞 → 形容詞；修飾動詞、形容詞或整句 → 副詞。", "連綴動詞（be、become、remain、seem、appear、prove、stay）後面接形容詞。", "be + ___ + p.p. 的空格 → 副詞（was inadvertently deleted）。"],
+    errors: [
+      { x: "The new plan proved very successfully.", o: "The new plan proved very successful.", why: "prove 在這裡是連綴動詞（結果證明是…），後面接形容詞。" },
+      { x: "She handled the complaint very professional.", o: "She handled the complaint very professionally.", why: "修飾動詞 handled → 副詞。" },
+      { x: "Prices remained relatively stably.", o: "Prices remained relatively stable.", why: "remain 是連綴動詞 → 形容詞。" }
+    ],
+    examples: [
+      { en: "Customer demand <b>remained</b> surprisingly <b>strong</b> throughout the holiday season.", zh: "整個假期旺季，顧客需求意外地維持強勁。", note: "remain + 形容詞 strong；surprisingly 是副詞，修飾形容詞。" },
+      { en: "The new procedures will allow us to <b>process</b> refunds <b>more quickly</b>.", zh: "新流程將讓我們更快處理退款。", note: "修飾動詞 process → 副詞。" },
+      { en: "The revised proposal <b>seems</b> far more <b>realistic</b> than the original one.", zh: "修訂後的提案看起來比原本的實際得多。", note: "seem 是連綴動詞 → 形容詞 realistic。" }
+    ]
+  },
+  "g-those-who": {
+    situations: ["公告、通知中指「符合某條件的人」：Those who wish to attend…、Those interested in…。"],
+    toeic: ["Those who 後面兩個動詞（who 子句和主要動詞）都用複數。", "Those + 分詞／形容詞片語（省略 who are）：Those interested in the position should…；Those attending the seminar…。", "Anyone who／Whoever 配單數動詞：Anyone who has questions…。"],
+    errors: [
+      { x: "Those who has completed the course will receive a certificate.", o: "Those who have completed the course will receive a certificate.", why: "those 是複數 → have。" },
+      { x: "Whoever who wishes to attend must register.", o: "Whoever wishes to attend must register.", why: "whoever 已含關係代名詞，不能再加 who。" },
+      { x: "Anyone who are interested should apply.", o: "Anyone who is interested should apply.", why: "anyone 是單數 → is。" }
+    ],
+    examples: [
+      { en: "<b>Those interested</b> in the position <b>should submit</b> a résumé by May 1.", zh: "對這個職位有興趣的人，請於 5 月 1 日前提交履歷。", note: "＝ Those who are interested，省略 who are。" },
+      { en: "<b>Whoever submits</b> the best proposal will be awarded the contract.", zh: "提出最佳提案的人將獲得這份合約。", note: "whoever ＝ anyone who，配單數動詞 submits。" }
+    ]
+  },
+  "g-reduced-relative": {
+    situations: ["公告、報告中把關係子句縮短：the items listed below、the documents attached、the information provided。"],
+    toeic: ["句子已經有主要動詞時，名詞後的空格只能放分詞（p.p. 或 V-ing），不能放完整動詞。", "名詞「被做」→ p.p.（the report submitted）；名詞「主動做」→ V-ing（customers requesting refunds）。", "常見說法：the items listed below、the information provided、the deadline specified、employees wishing to…。"],
+    errors: [
+      { x: "The documents were attached to this e-mail contain the details.", o: "The documents attached to this e-mail contain the details.", why: "主要動詞是 contain，前面不能再有 were attached。" },
+      { x: "Applicants submitted their forms late will not be considered.", o: "Applicants submitting their forms late will not be considered.", why: "應徵者是主動提交 → V-ing（＝ who submit）。" }
+    ],
+    examples: [
+      { en: "Please review the <b>items listed</b> below and confirm the quantities.", zh: "請檢查下列品項並確認數量。", note: "＝ the items that are listed below → p.p.。" },
+      { en: "<b>Employees wishing</b> to attend the workshop should register by Friday.", zh: "想參加研習的員工請於週五前報名。", note: "員工主動希望 → V-ing（＝ who wish）。" }
+    ]
+  },
+  "g-conj-adverb": {
+    situations: ["Part 6 短文、商務信件與公告：銜接前後兩句的邏輯關係。"],
+    toeic: ["選項常同時放因果（As a result）、轉折（Nevertheless）、舉例（For example）、對比（In contrast），一定要讀前一句。", "連接副詞不能用逗號直接連接兩個子句：要用句號或分號隔開，後面加逗號（…; however, …）。", "subsequently（時間：後來）和 consequently（因果：因此）拼字相近。"],
+    errors: [
+      { x: "The price increased, however sales remained strong.", o: "The price increased; however, sales remained strong.", why: "however 是副詞，不能用逗號直接連接兩個句子。" },
+      { x: "The system failed. For example, all orders were delayed.", o: "The system failed. As a result, all orders were delayed.", why: "後一句是結果，不是舉例。" }
+    ],
+    examples: [
+      { en: "The supplier raised its prices by 20 percent. <b>Therefore</b>, we are looking for alternative vendors.", zh: "供應商漲價 20%。因此，我們正在尋找其他廠商。", note: "因果。" },
+      { en: "Sales in Europe declined last quarter. <b>In contrast</b>, sales in Asia rose by 12 percent.", zh: "上一季歐洲銷售下滑。相較之下，亞洲銷售成長了 12%。", note: "對比兩個地區。" },
+      { en: "The new office is larger than the old one. <b>In addition</b>, it is closer to the train station.", zh: "新辦公室比舊的大。此外，它離火車站也比較近。", note: "補充另一個優點。" }
     ]
   }
 };
@@ -2032,6 +2358,46 @@ const READINGS = [
       { q: "What is NOT offered to Mr. Alvarez?", options: ["A refund of the duplicate payment", "Free refreshments", "No charge for rescheduling", "A discount on next year's membership"], answer: 3, explain: "信中提到全額退款（full refund）、免費茶點（complimentary refreshments）、免收改期費（waive the rescheduling fee），沒有提到明年會費折扣。" },
       { q: "In paragraph 3, the word “accommodate” in “can accommodate up to 40 participants” is closest in meaning to", options: ["hold", "satisfy", "adjust", "reserve"], answer: 0, explain: "容納人數 → hold。同一段前面的 accommodate this change 是「配合」，意思不同，Part 7 同義字題要看上下文。" }
     ]
+  },
+  {
+    id: "r-2026-12-24-payment",
+    date: "2026-12-24",
+    topic: "付款・匯款",
+    title: "Changes to Supplier Payment Procedures",
+    kind: "內部公告",
+    en: [
+      "To: All Department Heads<br>From: Daniel Wu, Finance Director<br>Subject: Changes to Supplier Payment Procedures",
+      "Starting next quarter, our company will <b>consolidate</b> its three regional payment offices into a single center in Taipei. This decision is based on the <b>preliminary</b> results of an internal review, which found that several invoices had been <b>inadvertently</b> paid twice.",
+      "Under the new procedures, all supplier <b>remittances</b> will be processed every Tuesday and Friday. Invoices <em>received after 3:00 P.M.</em> will be handled in the next <i>payment cycle</i>. Because most of our contracts <b>stipulate</b> that payment <em>be made</em> within 30 days, please forward invoices to the finance team as soon as they arrive.",
+      "<em>Those who need</em> an urgent payment should submit a request at least two business days in advance. Employee <b>reimbursement</b> claims are not affected by this change.",
+      "The new system was tested in our southern office last month, and payment errors were <b>subsequently</b> reduced by half. <em>As a result</em>, we expect the payment process to become noticeably more <em>efficient</em> across the company. If you have any questions, please contact Amy Lin at <i>extension</i> 215.",
+      "Thank you for your cooperation."
+    ],
+    zh: [
+      "收件人：各部門主管<br>寄件人：財務總監 Daniel Wu<br>主旨：供應商付款流程調整",
+      "自下一季起，公司將把三個區域付款辦公室整併為台北的單一中心。這項決定是根據內部檢查的初步結果：檢查發現有好幾張發票被不小心重複付款。",
+      "新流程實施後，所有供應商匯款將於每週二和週五處理。下午 3 點後收到的發票，將排入下一個付款週期處理。由於我們大多數合約都規定須在 30 天內付款，請在收到發票後盡快轉交財務團隊。",
+      "需要緊急付款的人，請至少提前兩個工作天提出申請。員工報銷申請不受這次調整影響。",
+      "新系統上個月已在南區辦公室試行，付款錯誤隨後減少了一半。因此，我們預期全公司的付款流程將明顯變得更有效率。如有任何問題，請聯繫分機 215 的 Amy Lin。",
+      "感謝各位配合。"
+    ],
+    words: [
+      { w: "consolidate", learned: true }, { w: "preliminary", learned: true }, { w: "inadvertently", learned: true },
+      { w: "remittance", learned: true }, { w: "stipulate", learned: true }, { w: "reimbursement", learned: true }, { w: "subsequently", learned: true },
+      { w: "payment cycle", pos: "phr.", zh: "付款週期" },
+      { w: "extension", pos: "n.", zh: "（電話）分機" }
+    ],
+    grammar: [
+      "<b>Invoices received after 3:00 P.M. will be handled…</b>：過去分詞後位修飾（＝ Invoices that are received…），主要動詞是 will be handled（Day 21 文法）。",
+      "<b>stipulate that payment be made</b>：stipulate that ＋ S ＋ 原形，被動是 be p.p.（Day 17 文法）。",
+      "<b>Those who need… should submit…</b>：Those who ＋ 複數動詞 need（Day 20 文法）。",
+      "<b>As a result, … become noticeably more efficient</b>：As a result 是連接副詞，表示前一句的結果；become 是連綴動詞，後面接形容詞 efficient，不是副詞（Day 21 複習）。"
+    ],
+    questions: [
+      { q: "Why is the company changing its payment procedures?", options: ["A supplier complained about late payments.", "An internal review found duplicate payments.", "The Taipei office is being closed.", "New contracts require faster payment."], answer: 1, explain: "第二段：preliminary results of an internal review, which found that several invoices had been inadvertently paid twice → 發現重複付款。台北是整併後的中心，不是被關閉。" },
+      { q: "What will happen to an invoice received at 4:00 P.M. on a Tuesday?", options: ["It will be paid the same day.", "It must be sent to a regional office.", "It will be processed in the next payment cycle.", "It will require a manager's approval."], answer: 2, explain: "第三段：Invoices received after 3:00 P.M. will be handled in the next payment cycle。下午 4 點已經超過 3 點。" },
+      { q: "In paragraph 2, the word “consolidate” is closest in meaning to", options: ["combine", "allocate", "expand", "relocate"], answer: 0, explain: "consolidate A into a single B ＝ 把多個合併成一個 → combine。allocate（分配）是 Day 21 複習選錯的字，意思不同。" }
+    ]
   }
 ];
 
@@ -2072,7 +2438,13 @@ const QUIZ = [
   { id: "j-mandative-essential", type: "judge", ref: "g-mandative", ext: true, q: "It is essential that every employee completes the safety training before March 1.", options: ["正確", "錯誤"], answer: 1, explain: "It is essential that + S + 原形 → every employee complete（不加 s）。" },
   { id: "g-inadvertently-pos", type: "grammar", ref: "inadvertently", ext: false, q: "The confidential report was _____ forwarded to an external supplier.", options: ["inadvertent", "inadvertently", "inadvertence", "more inadvertent"], answer: 1, explain: "be + 副詞 + p.p.：修飾動詞 forwarded 要用副詞 inadvertently。" },
   { id: "s-inadvertently", type: "syn", ref: "inadvertently", ext: true, q: "Some customer records were inadvertently deleted during the update.<br>The word “inadvertently” is closest in meaning to", options: ["deliberately", "accidentally", "permanently", "temporarily"], answer: 1, explain: "inadvertently ＝ accidentally（不小心地）；deliberately（故意地）是反義。" },
-  { id: "s-accommodate-meet", type: "syn", ref: "accommodate", ext: true, q: "We will make every effort to accommodate your scheduling needs.<br>The word “accommodate” is closest in meaning to", options: ["meet", "measure", "postpone", "announce"], answer: 0, explain: "accommodate + needs／request ＝ 配合 → meet。容納人數時才等於 hold。" }
+  { id: "s-accommodate-meet", type: "syn", ref: "accommodate", ext: true, q: "We will make every effort to accommodate your scheduling needs.<br>The word “accommodate” is closest in meaning to", options: ["meet", "measure", "postpone", "announce"], answer: 0, explain: "accommodate + needs／request ＝ 配合 → meet。容納人數時才等於 hold。" },
+  { id: "c-consolidate", type: "colloc", ref: "consolidate", ext: false, q: "The company plans to consolidate its four call centers _____ one central facility.", options: ["into", "to", "for", "with"], answer: 0, explain: "consolidate A into B（把 A 合併成 B）。allocate 才搭 to／for（分配給…）。" },
+  { id: "s-preliminary", type: "syn", ref: "preliminary", ext: false, q: "The preliminary findings will be shared with the board next week.<br>The word “preliminary” is closest in meaning to", options: ["initial", "final", "previous", "premature"], answer: 0, explain: "preliminary ＝ initial（初步的）。final 是反義；previous 是「先前的」、premature 是「過早的」。" },
+  { id: "g-become-adj", type: "grammar", ref: "g-word-form", ext: false, q: "As the deadline approached, the project team became increasingly _____ about meeting the client's expectations.", options: ["confidently", "confident", "confidence", "confide"], answer: 1, explain: "become 是連綴動詞，後面接形容詞描述主詞 → confident。increasingly 是副詞，修飾形容詞，不影響空格的詞性。" },
+  { id: "g-pp-postmod", type: "grammar", ref: "g-reduced-relative", ext: false, q: "All expense reports _____ after the 25th of the month will be processed in the following pay period.", options: ["submit", "submitted", "are submitted", "submitting"], answer: 1, explain: "主要動詞是 will be processed，空格不能再放動詞 are submitted；報告是被提交 → p.p. submitted（＝ that are submitted）。" },
+  { id: "j-those-who", type: "judge", ref: "g-those-who", ext: false, q: "Those who has registered for the seminar will receive a confirmation e-mail.", options: ["正確", "錯誤"], answer: 1, explain: "Those who 是複數 → Those who have registered。" },
+  { id: "g-conj-adverb-result", type: "grammar", ref: "g-conj-adverb", ext: true, q: "Our main supplier has raised its prices by 15 percent. _____, we are now requesting quotations from other vendors.", options: ["For example", "In contrast", "Consequently", "Nevertheless"], answer: 2, explain: "前一句是原因（漲價），後一句是結果（找其他廠商）→ Consequently（因此）。注意 consequently（因果）和 subsequently（後來）拼字相近。" }
 ];
 
 /* =====================================================================
